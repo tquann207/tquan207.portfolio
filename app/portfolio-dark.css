@@ -181,3 +181,10 @@
 @media(max-width:400px){.dark-contact-fields{grid-template-columns:1fr}.dark-contact-form{padding:16px}.portfolio-dark .hero-affiliation{padding:10px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.portfolio-dark *, .portfolio-dark *::before,.portfolio-dark *::after{animation:none!important;transition:none!important}}
 @media print{.portfolio-dark{--background:white;--surface:white;--text:#111;--muted:#444;--border:#ccc;--accent:#075b50;--dark:#111;color-scheme:light}.dark-project-accordion{display:block}.dark-project-panel{visibility:visible;opacity:1;transform:none}.dark-project-art,.dark-project-trigger,.dark-contact-form{display:none}}
+
+/* Keep collapsed panels from affecting the gallery's height. */
+@media(min-width:901px){
+ .dark-project-accordion .project-folio{height:440px;min-height:440px}
+ .dark-project-panel{position:absolute;inset:0;overflow:hidden;align-items:center}
+ [data-active="true"] .dark-project-panel{overflow:auto}
+}
