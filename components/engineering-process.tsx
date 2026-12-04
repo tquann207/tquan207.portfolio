@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { withBasePath } from "@/content/site-config";
 import { TechnicalLabel } from "./technical-label";
 import styles from "./engineering-process.module.css";
@@ -74,208 +74,113 @@ const stages: Stage[] = [
   },
 ];
 
-const stageRotation = [-2, 3, -4, 2, -3, 4];
 
-function EngineeringSketch({ activeIndex }: { activeIndex: number | null }) {
-  const visualKey = activeIndex ?? "idle";
+const outputs = [
+  "Requirements & acceptance criteria",
+  "Concept selection & CAD definition",
+  "Prototype & assembly",
+  "Measurement & verification",
+  "Data interpretation & failure analysis",
+  "Design revision & retest",
+];
 
+function TechnicalDrawing({ active }: { active: number | null }) {
   return (
-    <svg
-      key={visualKey}
-      className={styles.sketchSvg}
-      viewBox="0 0 320 250"
-      role="img"
-      aria-label="Hand-drawn mechanical fixture sketch"
-    >
-      <defs>
-        <filter id="sketch-noise" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.16" numOctaves="1" seed="8" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.85" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-
-      <g className={styles.sketchInk} filter="url(#sketch-noise)">
-        <path d="M76 72 154 43 242 73 160 105Z" />
-        <path d="M76 72 78 158 160 198 160 105Z" />
-        <path d="M160 105 242 73 240 158 160 198Z" />
-        <path d="M100 83 155 63 216 82 159 102Z" />
-        <path d="M103 101 103 145 143 164 143 120Z" />
-        <path d="M177 116 217 100 216 143 177 162Z" />
-        <ellipse cx="158" cy="76" rx="19" ry="8" />
-        <ellipse cx="158" cy="76" rx="8" ry="3.5" />
-        <path d="M126 57 126 33M194 57 194 33" />
-        <path d="M116 33H136M184 33H204" />
-        <path d="M92 159 92 185M226 159 226 185" />
-        <path d="M83 186H102M216 186H236" />
-        <path d="M78 158 61 169M160 198 160 217M240 158 256 168" />
-        <path d="M55 170 69 170M153 218H167M249 169H263" />
+    <svg viewBox="0 0 480 300" className={styles.drawing} role="img" aria-label="Illustrative mechanical assembly drawing; selected engineering stage highlights a related design activity">
+      <g className={styles.guide}>
+        <path d="M24 150H456M240 18V282M90 240 390 66M90 66 390 240" strokeDasharray="4 6" />
+        <circle cx="240" cy="150" r="112" strokeDasharray="2 6" />
+        <path d="M25 45V25H45M435 25H455V45M25 255V275H45M435 275H455V255" />
       </g>
-
-      <g className={styles.hatchInk} aria-hidden="true">
-        <path d="M88 88 107 80M93 98 120 87M99 109 133 95M107 119 145 103" />
-        <path d="M178 111 201 102M178 122 214 108M179 134 224 116M179 147 228 128" />
-        <path d="M94 151 112 159M108 149 132 161M188 165 209 156M197 176 222 165" />
+      <g className={styles.hardware}>
+        <path className={styles.baseFace} d="M78 190 264 116 404 186 218 262Z" />
+        <path d="M78 190V202L218 275 404 198V186M218 262V275" />
+        <path className={styles.sideFace} d="M139 135 218 174 218 240 139 200Z" />
+        <path className={styles.sideFace} d="M218 174 340 125 340 190 218 240Z" />
+        <path className={styles.topFace} d="M139 135 261 86 340 125 218 174Z" />
+        <path d="M158 135 261 95 321 125 218 165Z" />
+        <ellipse cx="240" cy="128" rx="30" ry="12" />
+        <ellipse cx="240" cy="128" rx="18" ry="7" />
+        <path d="M152 157 205 183V217L152 191Z M233 182 325 145V184L233 222Z" />
+        <path d="M241 188 315 158M241 199 315 169M241 210 315 180" opacity=".45" />
+        <ellipse cx="103" cy="193" rx="9" ry="4" /><ellipse cx="262" cy="132" rx="5" ry="2" />
+        <ellipse cx="218" cy="250" rx="9" ry="4" /><ellipse cx="377" cy="189" rx="9" ry="4" />
+        <path d="M99 193V197M214 250V254M373 189V193" />
       </g>
-
-      <g className={styles.constructionInk} aria-hidden="true">
-        <path d="M46 76H274" />
-        <path d="M159 20V226" />
-        <circle cx="159" cy="119" r="88" />
-      </g>
+      {active === null && <g className={styles.idleMarks}><path d="M138 135 102 112H58M340 125 374 103H424M218 262V282H270"/><circle cx="138" cy="135" r="3"/><circle cx="340" cy="125" r="3"/><text x="57" y="105">GEOMETRY</text><text x="374" y="96">INTERFACE</text><text x="276" y="285">ASSEMBLY</text></g>}
+      {active !== null && (
+        <g key={active} className={styles.annotation}>
+          {active === 0 && <><path pathLength="1" d="M78 190 57 204M218 262 197 276M57 204 197 276M57 197V211M197 269V283M139 135 120 126V191L139 200M120 126H105M120 191H105" /><text x="40" y="187">ENVELOPE</text><text x="95" y="264">REQUIREMENTS</text></>}
+          {active === 1 && <><path pathLength="1" d="M139 135 261 86 340 125 218 174 139 135M218 174V240M240 128 310 69H410" /><ellipse cx="240" cy="128" rx="30" ry="12" /><text x="313" y="61">GEOMETRY</text></>}
+          {active === 2 && <><path pathLength="1" d="M139 135V73L261 24 340 63V125M139 73 218 112 340 63M218 112V174M133 115 139 123 145 115M212 154 218 162 224 154M334 105 340 113 346 105" strokeDasharray="5 5"/><text x="281" y="30">ASSEMBLY</text></>}
+          {active === 3 && <><path pathLength="1" d="M240 40V104M231 94 240 104 249 94M325 164 376 139H427M103 193 65 165H25" /><circle cx="325" cy="164" r="5"/><text x="252" y="51">LOAD</text><text x="374" y="131">MEASURE</text></>}
+          {active === 4 && <><path pathLength="1" d="M218 240 280 265H362M368 266V209M368 266H451M374 247 386 240 396 246 412 225 425 232 443 216"/><circle cx="218" cy="240" r="6"/><text x="367" y="201">RESPONSE</text></>}
+          {active === 5 && <><path pathLength="1" d="M139 135 261 86 340 125M129 132 261 77 350 122 218 180Z" strokeDasharray="5 4"/><path pathLength="1" d="M340 125 379 88H443M217 250 257 226"/><circle cx="217" cy="250" r="14"/><text x="377" y="80">REVISION</text></>}
+        </g>
+      )}
     </svg>
   );
 }
 
 export function EngineeringProcess() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [entered, setEntered] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const sketchRef = useRef<HTMLDivElement>(null);
-  const selectedStage = activeIndex === null ? null : stages[activeIndex];
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      setEntered(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setEntered(true);
-        observer.disconnect();
-      },
-      { threshold: 0.22 },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const visual = sketchRef.current;
-    if (!visual || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    visual.style.setProperty("--tilt-x", `${x * 8}deg`);
-    visual.style.setProperty("--tilt-y", `${y * -6}deg`);
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const close = (index: number) => {
+    setActiveIndex(null);
+    buttons.current[index]?.focus();
   };
-
-  const resetPointer = () => {
-    const visual = sketchRef.current;
-    if (!visual) return;
-    visual.style.setProperty("--tilt-x", "0deg");
-    visual.style.setProperty("--tilt-y", "0deg");
-  };
-
   return (
-    <section
-      ref={sectionRef}
-      className={`${styles.process}${entered ? ` ${styles.entered}` : ""}`}
-      id="engineering-process"
-      aria-labelledby="process-title"
-    >
+    <section className={styles.process} id="engineering-process" aria-labelledby="process-title">
       <div className={`site-shell ${styles.shell}`}>
-        <div className={styles.intro}>
-          <TechnicalLabel>ENGINEERING PROCESS</TechnicalLabel>
-          <h2 id="process-title">
-            Iterate<br />
-            to Better<br />
-            <span>Solutions.</span>
-          </h2>
-          <p>
-            A continuous engineering cycle from requirements to validated results. Select a stage to see where that work appears in real projects.
-          </p>
-
-          <span className={styles.interactionHint}>
-            SELECT A STAGE / CLICK TO EXPAND
-          </span>
-        </div>
-
-        <div
-          className={styles.diagram}
-          aria-label="Interactive six-stage engineering process"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={resetPointer}
-        >
-          <svg className={styles.diagramSvg} viewBox="0 0 400 400" aria-hidden="true">
-            <polygon className={styles.processLine} points="200,30 347,115 347,285 200,370 53,285 53,115 200,30" />
-          </svg>
-
-          <div
-            ref={sketchRef}
-            className={styles.centerSketch}
-            style={{
-              "--stage-rotate": `${activeIndex === null ? 0 : stageRotation[activeIndex]}deg`,
-            } as CSSProperties}
-          >
-            <EngineeringSketch activeIndex={activeIndex} />
-            <span className={styles.sketchCaption}>MECHANICAL STUDY / ITERATIVE HARDWARE</span>
+        <header className={styles.header}>
+          <div>
+            <TechnicalLabel>ENGINEERING PROCESS</TechnicalLabel>
+            <h2 id="process-title">Iterate to <span>better solutions.</span></h2>
           </div>
-
-          {stages.map((stage, index) => {
-            const active = activeIndex === index;
-            return (
-              <button
-                className={`${styles.node} ${styles[`node${index + 1}`]}${active ? ` ${styles.activeNode}` : ""}`}
-                key={stage.name}
-                type="button"
-                aria-expanded={active}
-                aria-controls="engineering-stage-evidence"
-                onClick={() => setActiveIndex(active ? null : index)}
-                style={{ "--node-delay": `${index * 70}ms` } as CSSProperties}
-              >
-                <span className={styles.nodeButton}>{String(index + 1).padStart(2, "0")}</span>
-                <strong className={styles.nodeName}>{stage.name}</strong>
-                <span className={styles.nodeDetail}>{stage.detail}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          className={`${styles.evidenceDrawer}${selectedStage ? ` ${styles.evidenceDrawerOpen}` : ""}`}
-          id="engineering-stage-evidence"
-          aria-live="polite"
-        >
-          <div className={styles.evidenceDrawerInner}>
-            {selectedStage ? (
-              <div className={styles.evidenceContent}>
-                <div className={styles.evidenceHeading}>
-                  <span>{String((activeIndex ?? 0) + 1).padStart(2, "0")} / {selectedStage.name.toUpperCase()}</span>
-                  <h3>{selectedStage.detail}</h3>
-                </div>
-
-                <p>{selectedStage.summary}</p>
-
-                <div className={styles.evidenceProjects}>
-                  <span>APPLIED IN</span>
-                  <div>
-                    {selectedStage.evidence.map((item, index) => (
-                      <a
-                        href={withBasePath(item.href)}
-                        key={item.label}
-                        style={{ "--chip-delay": `${index * 70}ms` } as CSSProperties}
-                      >
-                        {item.label}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <button className={styles.closeEvidence} type="button" onClick={() => setActiveIndex(null)}>
-                  Close details <span aria-hidden="true">×</span>
-                </button>
-              </div>
-            ) : null}
+          <p>From defining requirements to evaluating hardware, every iteration is guided by evidence and the next engineering decision.</p>
+        </header>
+        <div className={styles.workspace}>
+          <div className={styles.method}>
+            <div className={styles.panelHeader}><span>WORKFLOW / 06 STAGES</span><span>SELECT TO EXPLORE</span></div>
+            <ol className={styles.stages}>
+              {stages.map((stage,index) => {
+                const active = activeIndex === index;
+                const id = `engineering-stage-${index + 1}`;
+                return (
+                  <li key={stage.name} className={styles.stage} data-active={active}>
+                    <button ref={node => { buttons.current[index] = node; }} type="button" className={styles.trigger} aria-expanded={active} aria-controls={id} onClick={() => setActiveIndex(active ? null : index)}>
+                      <span className={styles.number}>{String(index + 1).padStart(2,"0")}</span>
+                      <span className={styles.stageName}>{stage.name}</span>
+                      <span className={styles.stageDetail}>{stage.detail}</span>
+                      <span className={styles.expand} aria-hidden="true" />
+                    </button>
+                    <div id={id} className={styles.drawer} aria-hidden={!active} inert={!active} onKeyDown={event => { if (event.key === "Escape" && active) close(index); }}>
+                      <div className={styles.drawerInner}>
+                        <div className={styles.details}>
+                          <p>{stage.summary}</p>
+                          <span className={styles.evidenceLabel}>APPLIED IN</span>
+                          <div className={styles.links}>{stage.evidence.map(item => <a key={item.label} href={withBasePath(item.href)}>{item.label}<span aria-hidden="true">↗</span></a>)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className={styles.loop}><span aria-hidden="true">↳</span> FEEDBACK TO THE NEXT ITERATION <span aria-hidden="true">↺</span></div>
           </div>
+          <figure className={styles.visual}>
+            <div className={styles.panelHeader}><span>ENGINEERING STUDY</span><span>FIG. 01 / ISOMETRIC</span></div>
+            <div className={styles.drawingArea}>
+              <TechnicalDrawing active={activeIndex}/>
+              <span className={styles.drawingNote}>ILLUSTRATIVE SCHEMATIC / NOT TO SCALE</span>
+            </div>
+            <figcaption className={styles.visualCaption} aria-live="polite">
+              <span className={styles.captionIndex}>{activeIndex === null ? "00 / OVERVIEW" : `${String(activeIndex + 1).padStart(2,"0")} / ${stages[activeIndex].name.toUpperCase()}`}</span>
+              <strong key={activeIndex ?? "overview"}>{activeIndex === null ? "A repeatable engineering cycle" : outputs[activeIndex]}</strong>
+              <span>{activeIndex === null ? "Select a stage to explore the method and related project evidence." : "Selected stage · See the related project evidence in the workflow."}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
