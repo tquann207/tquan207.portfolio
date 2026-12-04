@@ -45,7 +45,7 @@
   margin-top: 18px;
   color: var(--text);
   font-size: clamp(3rem, 5vw, 5.8rem);
-  line-height: .89;
+  line-height: 1.03;
   letter-spacing: -.072em;
 }
 
@@ -102,7 +102,7 @@
 }
 
 .processLine {
-  fill: rgba(255,255,255,.14);
+  fill: color-mix(in srgb, var(--surface) 25%, transparent);
   stroke: var(--border);
   stroke-width: 1.25;
   stroke-dasharray: 980;
@@ -141,7 +141,7 @@
   inset: 10% 8% 16%;
   border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.72), rgba(255,255,255,.18) 58%, transparent 74%);
+  background: radial-gradient(circle at 50% 45%, var(--surface), transparent 74%);
   filter: blur(.1px);
 }
 
@@ -162,7 +162,7 @@
 }
 
 .sketchInk {
-  stroke: #263a45;
+  stroke: var(--text);
   stroke-width: 1.45;
 }
 
@@ -373,7 +373,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text);
-  background: rgba(255,255,255,.34);
+  background: var(--surface);
   font-size: .7rem;
   line-height: 1.25;
   opacity: 0;
@@ -570,6 +570,7 @@
     transform: none;
   }
 
+  .node { transform: translate(-50%, -50%); }
   .processLine,
   .sketchInk path,
   .sketchInk ellipse {
@@ -579,3 +580,5 @@
   .hatchInk { opacity: .68; }
   .constructionInk { opacity: .32; }
 }
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) { .node { transform: none; } }

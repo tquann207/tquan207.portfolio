@@ -1,9 +1,5 @@
-import { ProjectCollection } from "./project-collection";
+import { HomeProjects } from "./home-projects";
 
 export function ProjectOverview() {
-  return (
-    <section className="project-collection section-space" id="projects" aria-labelledby="project-overview-title">
-      <ProjectCollection />
-    </section>
-  );
+  return <section className="dark-projects section-space" id="projects" aria-labelledby="project-overview-title"><HomeProjects /></section>;
 }

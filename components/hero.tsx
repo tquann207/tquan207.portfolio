@@ -8,10 +8,11 @@ export function Hero() {
     <section className="hero site-shell" aria-labelledby="hero-title">
       <div className="hero-copy">
         <TechnicalLabel>ENGINEERING PORTFOLIO</TechnicalLabel>
+        <div className="dark-hero-status"><i aria-hidden="true" /> OPEN TO SUMMER 2027 CO-OP</div>
         <h1 id="hero-title" className="hero-title" aria-label="Quan Tran — Mechanical Engineering">
-          <span className="hero-name">QUAN TRAN</span>
-          <span>MECHANICAL</span>
-          <span className="hero-title__accent">ENGINEERING</span>
+          <span className="hero-name">Hi, I’m <b>Quan Tran.</b></span>
+          <span>Mechanical</span>
+          <span className="hero-title__accent">Engineering.</span>
         </h1>
         <p className="hero-focus">Testing &amp; validation · Mechanical design · Product development</p>
         <div className="hero-identity">
@@ -31,14 +32,15 @@ export function Hero() {
         <div className="hero-contact">
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span className="sr-only">(opens in a new tab)</span><span aria-hidden="true"><ActionIcon name="link" /></span></a>
           <a href={`mailto:${profile.email}`}>Email Quan <span aria-hidden="true"><ActionIcon name="mail" /></span></a>
-          <span>Summer 2027 co-op</span>
+          
         </div>
       </div>
       <figure className="hero-visual">
+        <span className="dark-portrait-watermark" aria-hidden="true">ENGINEERING</span>
         <div className="portrait-panel">
           {profile.profileImage ? <img src={profile.profileImage} srcSet={profile.profileImageSrcSet} sizes="(max-width: 760px) 170px, (max-width: 900px) 232px, 320px" alt="Portrait of Quan Tran" width="600" height="800" fetchPriority="high" /> : null}
         </div>
-        <figcaption><span>DESIGN / BUILD / TEST</span><span>QUAN TRAN / 01</span></figcaption>
+        <figcaption><span>DESIGN / BUILD / TEST</span><span>MECHANICAL<br/>ENGINEERING</span></figcaption>
       </figure>
     </section>
   );

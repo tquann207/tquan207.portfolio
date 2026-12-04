@@ -1,12 +1,13 @@
+import { ContactDraft } from "./contact-draft";
 import { ActionIcon } from "./action-icon";
 import { profile } from "@/content/site";
 import { withBasePath } from "@/content/site-config";
 
-export function Footer() {
+export function Footer({ home = false }: { home?: boolean } = {}) {
   return (
     <footer className="footer" id="contact">
       <div className="site-shell footer-top">
-        <p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p>
+        {home ? <div className="dark-contact-intro"><span className="dark-kicker">CONTACT / DIRECT</span><h2>Let’s build<br/><span>something better.</span></h2><p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p><ContactDraft /></div> : <p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p>}
         <div className="footer-contact" aria-label="Contact information">
           <span className="footer-contact__eyebrow">CONTACT / DIRECT</span>
           <div className="footer-contact__links">

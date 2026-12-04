@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withBasePath } from "@/content/site-config";
 import "./globals.css";
+import "./portfolio-dark.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??

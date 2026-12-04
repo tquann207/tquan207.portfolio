@@ -8,6 +8,7 @@ export function About() {
       <div className="site-shell about-layout">
         <Reveal className="about-aside">
           <TechnicalLabel>ABOUT / ENGINEERING MOTIVATION</TechnicalLabel>
+          {profile.profileImage && <img className="dark-about-portrait" src={profile.profileImage} alt="Quan Tran" width="600" height="800" loading="lazy" />}
           <dl>
             <div><dt>Education</dt><dd>{profile.degree}<br />{profile.university}</dd></div>
             <div><dt>Expected</dt><dd>{profile.graduation}</dd></div>
