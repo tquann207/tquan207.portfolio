@@ -53,6 +53,9 @@ export const profile = {
   profileImage: withBasePath("/profile/quan-tran-headshot.webp") as string | null,
   profileImageSrcSet: `${withBasePath("/profile/quan-tran-headshot-400.webp")} 400w, ${withBasePath("/profile/quan-tran-headshot-800.webp")} 800w`,
   resume: withBasePath("/resume/quan-tran-resume.pdf"),
+  boschTimeline: "Jun 2026 — Nov 2026",
+  bearcatTimeline: "Aug 2026 — Present",
+  bearcatRole: "Mechanical Engineer",
 };
 
 export const projects: Project[] = [
@@ -68,7 +71,7 @@ export const projects: Project[] = [
     teamSize: "4 people",
     categories: ["Mechanical Design", "Prototype Development", "Validation"],
     tools: ["Parametric CAD", "DXF", "Laser cutting", "Test logs"],
-    summary: "A mechanically validated enclosure designed around repeatable access, parcel fit, and reliable sensor behavior.",
+    summary: "A RevolutionUC Hackathon project: a mechanically validated enclosure designed around repeatable access, parcel fit, and reliable sensor behavior.",
     metrics: [
       { value: "600", label: "Latch cycles tested", kind: "test" },
       { value: "60 N", label: "Retention test load", kind: "test" },
@@ -88,7 +91,7 @@ export const projects: Project[] = [
         id: "design",
         eyebrow: "02 / Design",
         title: "Parametric geometry prepared for fabrication.",
-        body: ["Designed a laser-cut wood and acrylic enclosure.", "Produced parametric CAD and DXF files with ±0.5 mm dimensional tolerances.", "Designed around 30 × 30 × 40 cm parcels."],
+        body: ["Led a four-person team to design a laser-cut wood and acrylic enclosure at the RevolutionUC Hackathon.", "Produced parametric CAD and DXF files with ±0.5 mm dimensional tolerances.", "Designed around 30 × 30 × 40 cm parcels."],
         mediaLabel: "CAD RENDER",
         mediaHint: "Parametric enclosure CAD required",
       },
@@ -328,6 +331,7 @@ export const skillGroups = [
       "SolidWorks / CSWP",
       "Siemens NX",
       "AutoCAD",
+      "Autodesk Inventor",
       "ANSYS Workbench / basic structural FEA",
       "SolidWorks Simulation / FEA",
       "GD&T",
@@ -339,8 +343,8 @@ export const skillGroups = [
     ],
   },
   {
-    label: "Fabrication & prototyping",
-    skills: ["3D printing", "Laser cutting", "Welding", "Soldering", "Drilling", "Basic shop fabrication"],
+    label: "Manufacturing & prototyping",
+    skills: ["Additive manufacturing / 3D printing", "Laser cutting", "Welding", "Soldering", "Engineering drawings", "Design for manufacturability (DFM)", "Drilling", "Basic shop fabrication"],
     links: [
       ["Laser cutting · Delivery Box", "/projects/smart-delivery-box/#design"],
       ["3D printing · Health Supply Network", "/projects/hybrid-health-supply-network/#prototype"],
@@ -356,6 +360,9 @@ export const skillGroups = [
       "Fixture design / setup",
       "Measurement system setup",
       "Test planning",
+      "Experimental design",
+      "Test method evaluation",
+      "Instrumentation",
       "Test-plan interpretation",
       "Data analysis",
       "Failure analysis",
@@ -368,15 +375,19 @@ export const skillGroups = [
     ],
   },
   {
-    label: "Programming, instrumentation & data",
+    label: "Programming, instrumentation & data analysis",
     skills: [
       "Python",
+      "C/C++",
       "MATLAB",
       "LabVIEW",
+      "Arduino",
       "ESP32",
       "Sensor integration",
+      "Data acquisition (DAQ)",
       "Data logging",
-      "RMS / FFT analysis",
+      "Statistical analysis",
+      "Signal processing (RMS/FFT)",
       "Measurement data analysis",
       "ADXL345 / I2C",
       "Hall sensor / RPM",
@@ -393,17 +404,21 @@ export const boschMetrics: Metric[] = [
   { value: "5+", label: "Validation procedures conducted" },
   { value: "300+", label: "Connector specimens prepared / tested" },
   { value: "6+", label: "Customer-specific validation projects" },
-  { value: "10+", label: "Pass / fail reports documented" },
+  { value: "5+", label: "Pass / fail reports" },
 ];
 
 export const bearcatHighlights = [
   {
     title: "Motor test bench",
-    detail: "Supported mechanical design of a motor test bench for operation up to the motor’s 20,000 rpm maximum speed, developing fixture-layout and high-speed test concepts with safety mechanisms for controlled operation.",
+    detail: "Developed mechanical design concepts for a 20,000 rpm motor test bench, incorporating fixture layout and safety mechanisms for controlled high-speed operation.",
   },
   {
     title: "Quick-jack redesign",
-    detail: "Assisted with redesign of the chassis quick-jack assembly for the 185 kg vehicle mass, evaluating geometry, mechanical interfaces, and load paths to improve lifting stability and structural robustness.",
+    detail: "Redesigned chassis quick-jack components in collaboration with the chassis team for a 185 kg target vehicle mass, evaluating geometry, mechanical interfaces, and load paths to improve lifting stability.",
+  },
+  {
+    title: "LiDAR sensor evaluation",
+    detail: "Evaluated Ouster OS1 and OS1 Max LiDAR sensors for Formula SAE driverless development. Modeled geometric field-of-view coverage at a 1.1 m mounting height to assess cone visibility, sensor placement, and vehicle integration constraints.",
   },
   {
     title: "Brake-line integration",

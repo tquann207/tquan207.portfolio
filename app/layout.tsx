@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s — Quan Tran",
   },
   description:
-    "Quan Tran, University of Cincinnati Mechanical Engineering student and Bosch Testing & Validation Engineer Intern. Projects in mechanical design, prototyping, and product development for internship and co-op opportunities.",
+    "Quan Tran, University of Cincinnati Mechanical Engineering student, former Bosch Testing & Validation Engineer Intern, and Mechanical Engineer at Bearcat Electric Racing. Available for Summer 2027 co-op opportunities in mechanical design, testing, and product development.",
   openGraph: {
     type: "website",
     title: "Quan Tran — Mechanical Engineering Portfolio",

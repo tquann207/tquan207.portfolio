@@ -18,11 +18,15 @@ export function Hero() {
         <div className="hero-identity">
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/uc-logo.webp")} width="104" height="48" alt="" />
-            <div><strong>{profile.university}</strong><span>B.S. Mechanical Engineering · Expected {profile.graduation}</span></div>
+            <div><strong>{profile.university}</strong><span>B.S. Mechanical Engineering · Expected {profile.graduation} · GPA {profile.gpa}</span></div>
           </div>
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/bosch-logo.webp")} width="104" height="32" alt="" />
-            <div><strong>Testing &amp; Validation Engineer Intern</strong><span>Bosch Automotive R&amp;D Center Vietnam</span></div>
+            <div><strong>Testing &amp; Validation Engineer Intern</strong><span>Bosch Automotive R&amp;D Center Vietnam · {profile.boschTimeline}</span></div>
+          </div>
+          <div className="hero-affiliation">
+            <img src={withBasePath("/brands/bearcats-racing-logo.png")} width="104" height="40" alt="" style={{backgroundColor:"#101418"}} />
+            <div><strong>{profile.bearcatRole}</strong><span>Bearcat Electric Racing · {profile.bearcatTimeline}</span></div>
           </div>
         </div>
         <div className="hero-actions">

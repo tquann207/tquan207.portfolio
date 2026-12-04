@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { bearcatHighlights, boschMetrics } from "@/content/site";
+import { bearcatHighlights, boschMetrics, profile } from "@/content/site";
 import { withBasePath } from "@/content/site-config";
 import { TechnicalLabel } from "./technical-label";
 import styles from "./interactive.module.css";
@@ -56,11 +56,11 @@ export function Experience() {
               <span className={styles.identity}>
                 <span className={styles.index}>01 / ENGINEERING EXPERIENCE</span>
                 <strong id="experience-title">Testing &amp; Validation Engineer Intern</strong>
-                <span>Bosch Automotive R&amp;D Center Vietnam</span>
+                <span>Bosch Automotive R&amp;D Center Vietnam · Components &amp; Connector Engineering</span>
               </span>
 
               <span className={styles.meta}>
-                <span>June 2026 — Present</span>
+                <span>{profile.boschTimeline}</span>
                 <span>Ho Chi Minh City, Vietnam</span>
                 <ToggleLabel open={boschOpen} />
               </span>
@@ -90,9 +90,10 @@ export function Experience() {
 
                   <div className="experience-copy">
                     <div><h3>What I tested</h3><p>Automotive connectors across mechanical, electrical, sealing, environmental, and durability testing per USCAR-2, LV214, and JOEM specifications.</p></div>
-                    <div><h3>End-to-end laboratory execution</h3><p>Handled specimen setup, fixture preparation, measurement equipment configuration, test-system and environmental-chamber operation, and controlled-condition data collection across 6+ customer-specific validation projects.</p></div>
-                    <div><h3>Failure analysis &amp; reporting</h3><p>Analyzed abnormal measurements and failure behavior and documented findings in 10+ pass/fail reports supporting engineering review, troubleshooting, and corrective-action discussions.</p></div>
-                    <div><h3>Kelvin resistance measurement improvement</h3><p>Evaluated the existing 4-wire Kelvin resistance measurement method and alternative approaches, compared repeatability against the baseline setup, and developed adjustable fixture concepts to improve clamp consistency, contact positioning, and measurement-length control.</p></div>
+                    <div><h3>End-to-end laboratory execution</h3><p>Configured laboratory equipment, measurement systems, test fixtures, and environmental chambers according to technical requirements across 6+ customer projects. Supported laboratory organization, 5S practices, and inventory management.</p></div>
+                    <div><h3>Failure analysis &amp; reporting</h3><p>Analyzed test data and failure behavior against technical specifications and customer acceptance criteria. Communicated findings to the Test Engineer through 5+ pass/fail reports.</p></div>
+                    <div><h3>Kelvin resistance measurement improvement</h3><p>Investigated two 4-wire Kelvin resistance measurement methods across 20 terminal-crimp samples (120 readings) using paired t-tests. Proposed an adjustable fixture concept to control clamping force, probe positioning, and measurement length.</p></div>
+                    <div><h3>Aluminum potting fixture design</h3><p>Designed an aluminum potting fixture for a 10 kg target payload based on Test Engineer requirements, addressing specimen positioning and ergonomics. Coordinated fabrication feasibility and quotations with an external supplier.</p></div>
                   </div>
                 </div>
               </div>
@@ -112,12 +113,12 @@ export function Experience() {
 
               <span className={styles.identity}>
                 <span className={styles.index}>02 / ENGINEERING EXPERIENCE</span>
-                <strong>Engineering Team Member</strong>
+                <strong>{profile.bearcatRole}</strong>
                 <span>Bearcat Electric Racing — University of Cincinnati</span>
               </span>
 
               <span className={styles.meta}>
-                <span>Aug 2026 — Present</span>
+                <span>{profile.bearcatTimeline}</span>
                 <span>Cincinnati, Ohio</span>
                 <ToggleLabel open={bearcatsOpen} />
               </span>
@@ -125,8 +126,9 @@ export function Experience() {
 
             <div className={`${styles.teaser}${bearcatsOpen ? ` ${styles.teaserHidden}` : ""}`} aria-hidden={bearcatsOpen}>
               <span><strong>20,000 rpm</strong><small>Motor test-bench design target</small></span>
-              <span><strong>185 kg</strong><small>Vehicle mass for quick-jack design</small></span>
-              <span><strong>3</strong><small>Current engineering workstreams</small></span>
+              <span><strong>185 kg</strong><small>Target vehicle mass for quick-jack design</small></span>
+              <span><strong>2</strong><small>LiDAR sensor models evaluated</small></span>
+              <span><strong>1.1 m</strong><small>Modeled LiDAR mounting height</small></span>
             </div>
 
             <div className={`${styles.expand}${bearcatsOpen ? ` ${styles.expandOpen}` : ""}`} aria-hidden={!bearcatsOpen}>
@@ -139,12 +141,13 @@ export function Experience() {
                         <li key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>
                       ))}
                     </ol>
-                    <p className="figure-note">Current Formula SAE engineering work spanning test-equipment concepts, vehicle service hardware, and subsystem packaging.</p>
+                    <p className="figure-note">Formula SAE engineering work spanning test-equipment concepts, vehicle service hardware, driverless sensor integration, and subsystem packaging.</p>
                   </figure>
 
                   <div className="experience-copy">
-                    <div><h3>High-speed test concept</h3><p>Motor test-bench design work considers fixture layout, safety mechanisms, and controlled operation up to the motor’s 20,000 rpm maximum speed.</p></div>
-                    <div><h3>Structural service hardware</h3><p>Quick-jack redesign work evaluates geometry, mechanical interfaces, and load paths for stable lifting of the 185 kg vehicle.</p></div>
+                    <div><h3>High-speed test concept</h3><p>Developed test-bench design concepts incorporating fixture layout and safety mechanisms for controlled operation at a 20,000 rpm design target.</p></div>
+                    <div><h3>Structural service hardware</h3><p>Redesigned chassis quick-jack components with the chassis team for a 185 kg target vehicle mass, evaluating geometry, interfaces, and load paths to improve lifting stability.</p></div>
+                    <div><h3>Driverless LiDAR evaluation</h3><p>Compared Ouster OS1 and OS1 Max sensors and modeled geometric FOV coverage at a 1.1 m mounting height to assess cone visibility, sensor placement, and vehicle integration constraints.</p></div>
                     <div><h3>Vehicle integration</h3><p>Brake-line routing is coordinated with drivetrain members to resolve component placement, packaging, and subsystem-integration constraints.</p></div>
                   </div>
                 </div>
