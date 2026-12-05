@@ -101,26 +101,26 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </section>
       </header>
       {detail ? <div className="case-layout site-shell">
-        <details className="case-mobile-index"><summary>Explore case study · 4 chapters</summary><nav aria-label="Case study sections (mobile)">{chapters.map(c => <a href={`#${c.id}`} key={c.id}>{c.label}</a>)}</nav></details>
+        <details className="case-mobile-index"><summary>Explore case study · 4 chapters</summary><nav aria-label="Case study sections (mobile)">{chapters.map((c,i) => <a href={`#${c.id}`} key={c.id}><span className="case-index-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{c.label}</a>)}<a href="#project-tools"><span className="case-index-number" aria-hidden="true">05</span>Tools &amp; methods</a></nav></details>
         <nav className="case-index" aria-label="Case study sections">
           <span className="technical-label">CONTENTS</span>
-          {chapters.map(c => <a href={`#${c.id}`} key={c.id}>{c.label}</a>)}
-          <a href="#project-tools">Tools &amp; methods</a>
+          {chapters.map((c,i) => <a href={`#${c.id}`} key={c.id}><span className="case-index-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{c.label}</a>)}
+          <a href="#project-tools"><span className="case-index-number" aria-hidden="true">05</span>Tools &amp; methods</a>
         </nav>
         <div className="case-sections">
-          {chapters.map(chapter => <div id={chapter.id} className="case-chapter" key={chapter.id}>
-            <div className="case-chapter-heading"><h2>{chapter.label}</h2></div>
+          {chapters.map((chapter,i) => <div id={chapter.id} className="case-chapter" key={chapter.id}>
+            <div className="case-chapter-heading"><span className="case-chapter-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h2>{chapter.label}</h2></div>
             {chapter.items.map(renderSection)}
           </div>)}
         </div>
       </div> : <div className="site-shell case-competition">
-        <div className="case-chapter"><div className="case-chapter-heading"><h2>How I worked</h2></div>
+        <div className="case-chapter"><div className="case-chapter-heading"><span className="case-chapter-number" aria-hidden="true">01</span><h2>How I worked</h2></div>
           <div id="engineering-process" className="case-section"><h3>My contribution</h3><CasePoints items={["Participated as a member of the school STEM Club competition team. The available record does not specify my individual design, fabrication, or testing tasks."]} /></div>
           {project.sections.map(s => <section className="case-section" key={s.id} id={s.id}><h3>{s.title}</h3><CasePoints items={s.body} /></section>)}
           <p className="documentation-note">Design requirements, individual contributions, build records, and test evidence have not yet been provided. This page preserves the existing competition record.</p>
         </div>
       </div>}
-      <section id="project-tools" className="site-shell case-tools" aria-label="Tools and methods"><TechnicalLabel>TOOLS / METHODS</TechnicalLabel><div>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div></section>
+      <section id="project-tools" className="site-shell case-tools" aria-label="Tools and methods"><TechnicalLabel><span className="case-tools-number" aria-hidden="true">{detail ? "05" : "02"}</span> TOOLS / METHODS</TechnicalLabel><div>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div></section>
       <nav className="site-shell case-project-navigation" aria-label="More projects">
         <div className="case-navigation-heading">
           <h2>Explore more projects.</h2>

@@ -309,3 +309,25 @@
   .case-dark .case-navigation-grid > a,.case-dark .case-navigation-arrow {transition:none!important;transform:none!important;}
 }
 @media print {.case-dark .case-project-navigation {display:none;}}
+
+
+/* Number only the main chapters and their matching contents links. */
+.case-dark .case-index a > .case-index-number,
+.case-dark .case-mobile-index a > .case-index-number {
+  flex:0 0 2ch;
+  min-width:2ch;
+  color:var(--accent);
+  font:600 var(--case-label-size)/1.5 var(--case-font);
+  font-variant-numeric:tabular-nums;
+}
+.case-dark .case-chapter-heading > .case-chapter-number {
+  flex:0 0 auto;
+  font:700 var(--case-secondary-size)/1.4 var(--case-font);
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.case-dark .case-tools-number {
+  color:var(--accent);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
