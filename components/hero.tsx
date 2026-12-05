@@ -7,17 +7,12 @@ import { TechnicalLabel } from "./technical-label";
 export function Hero() {
   return (
     <section className="hero-fullbleed" aria-labelledby="hero-title">
-      <input type="checkbox" id="hero-pause-motion" className="hero-motion-toggle sr-only" />
-      <label htmlFor="hero-pause-motion" className="hero-motion-control">
-        <span className="hero-motion-icon" aria-hidden="true" />
-        Pause background motion
-      </label>
       <div className="hero-backdrop" aria-hidden="true">
         <div className="hero-backdrop-light" />
         <div className="hero-backdrop-marquee">
           <div className="hero-backdrop-track">
-            <span className="hero-backdrop-word">ENGINEERING</span>
-            <span className="hero-backdrop-word">ENGINEERING</span>
+            <span className="hero-backdrop-word">PORTFOLIO</span>
+            <span className="hero-backdrop-word">PORTFOLIO</span>
           </div>
         </div>
       </div>
