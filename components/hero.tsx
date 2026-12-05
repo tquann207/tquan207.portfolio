@@ -12,7 +12,6 @@ export function Hero() {
         <div className="hero-backdrop-marquee">
           <div className="hero-backdrop-track">
             <span className="hero-backdrop-word">PORTFOLIO</span>
-            <span className="hero-backdrop-word">PORTFOLIO</span>
           </div>
         </div>
       </div>
