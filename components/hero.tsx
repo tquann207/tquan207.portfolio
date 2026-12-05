@@ -24,7 +24,7 @@ export function Hero() {
           <span className="hero-name">Hello, I’m</span>
           <span className="hero-title__accent">Quan Tran.</span>
         </h1>
-        <p className="hero-focus">Mechanical Engineering student at the University of Cincinnati, focused on mechanical design, prototyping, testing, and product development.</p>
+        <p className="hero-focus">Sophomore Mechanical Engineering student at the University of Cincinnati. I combine automotive connector validation at Bosch with Formula SAE mechanical design, turning test observations into practical design decisions.</p>
         <div className="hero-identity">
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/uc-logo.webp")} width="104" height="48" alt="" />
@@ -40,12 +40,12 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-actions">
-          <a className="button button--dark" href="#projects">View selected projects <span aria-hidden="true"><ActionIcon name="projects" /></span></a>
-          <a className="button button--line" href={profile.resume} download="Quan Tran Resume.pdf">Download résumé <span aria-hidden="true"><ActionIcon name="document" /></span></a>
+          <a className="button button--dark" href="#projects">Explore engineering projects <span aria-hidden="true"><ActionIcon name="projects" /></span></a>
+          <a className="button button--line" href={profile.resume} download={profile.resumeDownload ? "Quan Tran Resume.pdf" : undefined}>{profile.resumeDownload ? "Download résumé" : "View résumé"} <span aria-hidden="true"><ActionIcon name="document" /></span></a>
         </div>
         <div className="hero-contact">
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span className="sr-only">(opens in a new tab)</span><span aria-hidden="true"><ActionIcon name="link" /></span></a>
-          <a href={`mailto:${profile.email}`}>Email Quan <span aria-hidden="true"><ActionIcon name="mail" /></span></a>
+          <a href={`mailto:${profile.email}`}>Email me <span aria-hidden="true"><ActionIcon name="mail" /></span></a>
           
         </div>
       </div>
@@ -53,7 +53,7 @@ export function Hero() {
         <div className="portrait-panel hero-original-cutout">
           {profile.profileImage ? <HeroPortrait src={profile.profileImage} /> : null}
         </div>
-        <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>MECHANICAL</span><span>DESIGN.</span></strong></figcaption>
+        <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>DESIGN INFORMED</span><span>BY TESTING.</span></strong></figcaption>
       </figure>
       <a className="hero-scroll-cue" href="#experience" aria-label="Scroll to engineering experience"><span className="hero-scroll-mouse" aria-hidden="true"/><span>SCROLL TO EXPLORE</span></a>
       </div>

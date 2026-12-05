@@ -1,4 +1,4 @@
-import { ContactDraft } from "./contact-draft";
+import { CopyEmail } from "./copy-email";
 import { ActionIcon } from "./action-icon";
 import { profile } from "@/content/site";
 import { withBasePath } from "@/content/site-config";
@@ -7,7 +7,7 @@ export function Footer({ home = false }: { home?: boolean } = {}) {
   return (
     <footer className="footer" id="contact">
       <div className="site-shell footer-top">
-        {home ? <div className="dark-contact-intro"><span className="dark-kicker">CONTACT / DIRECT</span><h2>Let’s build<br/><span>something better.</span></h2><p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p><ContactDraft /></div> : <p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p>}
+        {home ? <div className="dark-contact-intro"><span className="dark-kicker">CONTACT / DIRECT</span><h2>Let’s build<br/><span>something better.</span></h2><p>Seeking Summer 2027 co-op opportunities in mechanical design, product development, and testing and validation. I welcome inquiries about roles, projects and expected timelines.</p><div className="audit-contact-actions"><a className="button button--dark" href={`mailto:${profile.email}`}>Email me <ActionIcon name="mail"/></a><CopyEmail/></div></div> : <p>Mechanical engineering student turning ideas into prototypes, test data, and better designs.</p>}
         <div className="footer-contact" aria-label="Contact information">
           <span className="footer-contact__eyebrow">CONTACT / DIRECT</span>
           <div className="footer-contact__links">
@@ -31,7 +31,7 @@ export function Footer({ home = false }: { home?: boolean } = {}) {
 
         
 </div>
-          <a className="footer-resume-download" href={profile.resume} download="Quan Tran Resume.pdf">Download résumé <span aria-hidden="true"><ActionIcon name="document" /></span></a>
+          <a className="footer-resume-download" href={profile.resume} download={profile.resumeDownload ? "Quan Tran Resume.pdf" : undefined}>{profile.resumeDownload ? "Download résumé" : "View résumé"} <span aria-hidden="true"><ActionIcon name="document" /></span></a>
         </div>
       </div>
       <div className="site-shell footer-bottom">

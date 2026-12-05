@@ -35,8 +35,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify December 2026 resume PDF
+        run: |
+          if [ "$(sha256sum public/resume/quan-tran-resume.pdf | cut -d ' ' -f1)" = "0b3f38b64a970683ac4a6cd43048650a7739b8c83aa3ecae0711e75cce086788" ]; then
+            echo "NEXT_PUBLIC_RESUME_PDF_VERIFIED=1" >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_RESUME_PDF_VERIFIED=0" >> "$GITHUB_ENV"
+            echo "::notice::Using current online resume until the exact December PDF is uploaded."
+          fi
+
       - name: Build static portfolio
         run: npm run build:github
+
+      - name: Remove stale PDF from deployment
+        if: env.NEXT_PUBLIC_RESUME_PDF_VERIFIED != '1'
+        run: rm -f out/resume/quan-tran-resume.pdf
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
