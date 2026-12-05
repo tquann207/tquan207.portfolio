@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
 
-test("renders development preview metadata", { skip: !existsSync(new URL("../.openai/hosting.json", import.meta.url)) }, async () => {
+test("renders development preview metadata", { skip: process.env.GITHUB_ACTIONS === "true" || !existsSync(new URL("../.openai/hosting.json", import.meta.url)) }, async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -36,7 +36,7 @@ test("renders development preview metadata", { skip: !existsSync(new URL("../.op
 });
 
 
-const standalone = !existsSync(new URL("../.openai/hosting.json", import.meta.url));
+const standalone = existsSync(new URL("../out/index.html", import.meta.url));
 test("project navigation follows the homepage order and always offers a return", { skip: !standalone }, () => {
   const root = fileURLToPath(new URL("../out/", import.meta.url));
   const base = "/tquan207.portfolio";
@@ -73,6 +73,7 @@ test("project navigation follows the homepage order and always offers a return",
     assert.ok(html.includes("How I worked"), "All project pages explain documented contributions");
     assert.ok(!html.includes('class="case-subnumber"'), "Section headings have no decorative numbers");
     assert.ok(!html.includes('class="case-workflow-number"'), "Workflow steps have no decorative numbers");
+    assert.ok(!html.includes("Supporting evidence to add"), "Editorial checklist is not public");
     if (html.includes('class="case-workflow-list"')) {
       assert.match(html, /<h4>[^<]+<\/h4><ul class="case-points"/, "Workflow steps introduce their own bullet lists");
     }
@@ -124,4 +125,16 @@ test("NVH is discoverable from projects and embedded skills with résumé-backed
   assert.ok(!capabilities.includes("Project-specific implementation evidence to add."));
   for (const text of ["Personal Project", "Jan 2026", "ESP32", "ADXL345", "Hall sensor", "FFT", 'id="data-acquisition"', 'id="signal-analysis"']) assert.ok(detail.includes(text), text);
   assert.ok(detail.includes("I have not published comparative results"));
+});
+
+test("audit changes: current resume, featured selection and dark archive", {skip: !standalone}, () => {
+ const root=fileURLToPath(new URL("../out/",import.meta.url));
+ const home=readFileSync(join(root,"index.html"),"utf8"), archive=readFileSync(join(root,"projects/index.html"),"utf8");
+ assert.equal((home.match(/class="engineering-project-card"/g)??[]).length,3);
+ assert.ok(archive.includes("archive-dark")&&archive.includes("Early STEM competitions")&&archive.includes('id="nvh-test-rig"'));
+ assert.ok(home.includes("Sophomore Mechanical Engineering student")&&home.includes("Kelvin resistance measurement study")&&home.includes("Aluminum potting fixture"));
+ assert.ok(!home.includes('class="dark-contact-form"'));
+ const resume=readFileSync(join(root,"resume/index.html"),"utf8");
+ assert.ok(resume.includes("Nov 2026")&&resume.includes("120 readings"));
+ assert.ok(home.includes('href="/tquan207.portfolio/resume/"')||home.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"'));
 });

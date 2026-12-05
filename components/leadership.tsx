@@ -4,10 +4,6 @@ import { TechnicalLabel } from "./technical-label";
 const awards = [
   "Dean’s List — University of Cincinnati",
   "UC Global Scholarship / International Outreach Award — 2025",
-  "Innovation Recognition / F-Race STEM — 2024",
-  "First Prize / Bridge Building — 2023",
-  "Top 4 / Water Jet Car — 2022",
-  "Top 8 / City-Level Water Rocket — 2021",
 ];
 
 export function Leadership() {
@@ -19,11 +15,11 @@ export function Leadership() {
           <h2 id="leadership-title">Leading teams through the build.</h2>
           <p className="leadership-meta">Head of Technical Division / Nguyen Huu Huan High School / Sep 2023 — May 2025</p>
           <p>
-            Led eight technical projects and mentored 40+ members in AutoCAD and SolidWorks, guiding teams through concept development, design reviews, prototyping, and build-readiness checks. Supervised six project teams delivering 15+ competition prototypes while coordinating testing, troubleshooting, and technical presentations. Established repeatable build-readiness and testing workflows that supported 120+ contestants.
+            Led technical projects and mentored STEM Club members in AutoCAD and SolidWorks, supporting concept development, design reviews, prototyping and testing.
           </p>
         </Reveal>
         <Reveal className="awards-list" delay={100}>
-          <TechnicalLabel>AWARDS / SELECTED</TechnicalLabel>
+          <TechnicalLabel>EDUCATION / SELECTED AWARDS</TechnicalLabel><p>University of Cincinnati · B.S. Mechanical Engineering · GPA 3.8 · Expected May 2030</p>
           <ol>
             {awards.map((award, index) => (
               <li key={award}>

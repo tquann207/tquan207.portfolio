@@ -51,6 +51,9 @@ jobs:
         if: env.NEXT_PUBLIC_RESUME_PDF_VERIFIED != '1'
         run: rm -f out/resume/quan-tran-resume.pdf
 
+      - name: Verify exported pages
+        run: node --test tests/rendered-html.test.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
