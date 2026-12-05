@@ -109,3 +109,46 @@ const details: Record<string, CaseDetails> = {
 export function getCaseDetails(project: Project): CaseDetails | undefined {
   return details[project.slug];
 }
+
+
+// Project-specific work sequence, distilled from the existing project records.
+// Only documented activities are included; these are not claims of additional tests.
+type WorkflowStep = { title: string; items: string[]; anchor?: string };
+const workflow: Record<string, WorkflowStep[]> = {
+  "smart-delivery-box": [
+    { title: "Define parcel fit and mechanical requirements", items: ["Established the enclosure around 30 × 30 × 40 cm parcels, including latch access and sensor integration."] },
+    { title: "Develop the enclosure in CAD", anchor: "design", items: ["Led a four-person team at the RevolutionUC Hackathon to develop a wood and acrylic enclosure.", "Prepared parametric CAD and DXF files with a stated dimensional tolerance of ±0.5 mm."] },
+    { title: "Fabricate and integrate the prototype", items: ["Developed the laser-cut enclosure as a team deliverable with an integrated latch and sensors."] },
+    { title: "Execute mechanical and insertion tests", items: ["Performed 600 latch cycles, a 60 N retention test, a 1 m drop test with a 5 kg payload, and 200 insertion trials."] },
+    { title: "Use test logs to guide design changes", items: ["Used test data to guide mechanical iterations; the reported false-trigger rate was reduced below 2%. The exact revision and raw logs are not available in the public record."] },
+  ],
+  "nvh-test-rig": [
+    { title: "Set up the mount comparison", anchor: "rig-design", items: ["Engineered a DC motor + ERW excitation rig with interchangeable rigid, rubber, and isolator mounts."] },
+    { title: "Integrate synchronized instrumentation", anchor: "data-acquisition", items: ["Integrated ESP32 acquisition with an ADXL345 accelerometer over I2C and a Hall sensor for motor RPM."] },
+    { title: "Compare vibration against operating speed", items: ["Aligned vibration and speed measurements to compare the mounting conditions using consistent inputs and metrics."] },
+    { title: "Analyze amplitude and frequency content", anchor: "signal-analysis", items: ["Used RMS and peak vibration metrics and FFT analysis to compare isolation effectiveness. Numerical improvement and a best-performing mount are not documented."] },
+  ],
+  "hybrid-health-supply-network": [
+    { title: "Translate needs into measurable requirements", items: ["Led a four-person team in defining seven mechanical and usability requirements and building a verification matrix."] },
+    { title: "Evaluate and select concepts", items: ["Used a weighted decision matrix to evaluate concepts before committing to prototype development."] },
+    { title: "Fabricate structural prototypes", anchor: "prototype", items: ["Produced 3D-printed structural prototypes using multiple polymer materials."] },
+    { title: "Evaluate loading and identify failure", items: ["Tested load capacity under upward and downward loading to characterize structural performance and identify failure limits."] },
+    { title: "Redesign the payload-mount geometry", anchor: "redesign", items: ["Following overload failure, redesigned the underside mount from two support legs to four mounting points to distribute loads more evenly. Post-redesign load capacity has not been quantified in the available record."] },
+  ],
+  "f-race": [
+    { title: "Prepare fabrication drawings", anchor: "documentation", items: ["Produced AutoCAD part and assembly drawings and maintained drawing revisions to communicate fabrication intent."] },
+    { title: "Support structural analysis", anchor: "correlation", items: ["Worked with technical experts using SolidWorks Simulation / FEA to support structural design improvements."] },
+    { title: "Apply findings to the design", items: ["Implemented design updates informed by analysis and trial-run observations. The existing record reports a 40% reduction in performance issues; the underlying counts are not available."] },
+    { title: "Communicate the work", items: ["Presented the work to 15 judges and an audience of more than 400 people."] },
+  ],
+  "bridge-building-competition": [
+    { title: "Lead the structural design", items: ["Led a five-person team from design through validation of a load-bearing bridge model."] },
+    { title: "Evaluate geometry with simulation", anchor: "analysis", items: ["The team used SolidWorks Simulation stress results to guide the geometry before physical load testing."] },
+    { title: "Build, load-test, and revise", anchor: "testing", items: ["The team repeated build and load-test cycles. The project record reports a supported mass of 120 kg, 25% above the competition average."] },
+    { title: "Present the engineering outcome", items: ["The team won First Prize among more than 100 teams and presented the project to an audience of more than 800 people."] },
+  ],
+};
+
+export function getProjectWorkflow(project: Project): WorkflowStep[] {
+  return workflow[project.slug] ?? [];
+}

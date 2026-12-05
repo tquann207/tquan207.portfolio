@@ -140,3 +140,16 @@
  .case-dark .case-chapter {break-inside:auto;}
  .case-dark .case-section {break-inside:auto;}
 }
+
+
+/* Project-specific workflow: a compact numbered sequence, not a homepage infographic. */
+.case-dark .case-workflow-intro {color:var(--muted);font-size:.8rem;line-height:1.55;margin:0 0 18px;}
+.case-dark .case-workflow-list {list-style:none;margin:0;padding:0;display:grid;gap:0;}
+.case-dark .case-workflow-step {position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;padding:0 0 20px;scroll-margin-top:100px;}
+.case-dark .case-workflow-step:last-child {padding-bottom:0;}
+.case-dark .case-workflow-step:not(:last-child)::before {content:"";position:absolute;top:32px;bottom:0;left:15px;width:1px;background:var(--border);}
+.case-dark .case-workflow-number {display:grid;place-items:center;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--border));border-radius:8px;color:var(--accent);background:var(--background);font:600 .72rem/1 var(--mono);}
+.case-dark .case-workflow-step h4 {font-size:.95rem;font-weight:700;line-height:1.4;color:var(--text);margin:4px 0 7px;}
+.case-dark .case-workflow-step .case-points {font-size:.86rem;}
+.case-dark .case-workflow-step:target .case-workflow-number {background:var(--accent);color:var(--background);}
+@media(max-width:480px) {.case-dark .case-workflow-step {grid-template-columns:28px minmax(0,1fr);gap:10px;} .case-dark .case-workflow-number {width:28px;height:28px;} .case-dark .case-workflow-step:not(:last-child)::before {left:13px;top:28px;}}

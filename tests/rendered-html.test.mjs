@@ -56,6 +56,7 @@ test("project navigation follows the homepage order and always offers a return",
     assert.equal(links[1][1], `${base}/#projects`, "Projects must return to the homepage section");
   }
   assert.ok(!home.includes('class="project-return-bar"'), "Homepage introduction stays unchanged");
+  assert.ok(!home.includes('id="engineering-process"'), "Standalone engineering process is removed from the homepage");
   for (const html of [archive, ...details]) {
     const bar = html.match(/<nav\b[^>]*class="project-return-bar"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(bar?.includes(`href="${base}/#projects"`), "Visible return link works without browser history or JavaScript");
@@ -68,8 +69,10 @@ test("project navigation follows the homepage order and always offers a return",
     assert.ok(!html.includes("project-return-bottom"), "No duplicate bottom return control remains");
     assert.ok(html.includes('class="next-project"'), "Continue-to-next-project navigation remains available");
     assert.match(html, /<ul class="case-points"[^>]*><li>/, "Project narratives use semantic bullet lists");
-    if (html.includes('class="case-process"')) {
-      assert.match(html, /<h3>[^<]+<\/h3><ul class="case-points"/, "Process subheadings introduce their own bullet lists");
+    assert.ok(html.includes('id="engineering-process"'), "Project-specific process has a stable fragment");
+    assert.ok(html.includes("How I worked"), "All project pages explain documented contributions");
+    if (html.includes('class="case-workflow-list"')) {
+      assert.match(html, /<h4>[^<]+<\/h4><ul class="case-points"/, "Workflow steps introduce their own bullet lists");
     }
   }
 });

@@ -1,7 +1,7 @@
 import { ActionIcon } from "./action-icon";
 import Link from "next/link";
 import { projects, type Project } from "@/content/site";
-import { getCaseDetails } from "@/content/case-studies";
+import { getCaseDetails, getProjectWorkflow } from "@/content/case-studies";
 import { withBasePath } from "@/content/site-config";
 import { Footer } from "./footer";
 import { Navbar } from "./navbar";
@@ -13,7 +13,7 @@ import "./case-study-dark.css";
 
 const sections = [
   ["problem", "Problem"], ["requirements", "Requirements"], ["my-role", "My role"],
-  ["engineering-process", "Engineering process"], ["design-decisions", "Design decisions"],
+  ["engineering-process", "How I worked"], ["design-decisions", "Design decisions"],
   ["build", "Build"], ["validation", "Validation"], ["results", "Results"],
   ["iteration", "Failure / iteration"], ["takeaway", "Engineering takeaway"],
 ] as const;
@@ -40,6 +40,7 @@ function ProjectMetrics({ project }: { project: Project }) {
 
 export function ProjectCaseStudy({ project }: { project: Project }) {
   const detail = getCaseDetails(project);
+  const workflow = getProjectWorkflow(project);
   const index = projects.findIndex(p => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
@@ -58,7 +59,13 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       <h3 id={`title-${id}`}><span className="case-subnumber">{String(i + 1).padStart(2,"0")}</span>{label}</h3>
       {narrative[id] && <CasePoints items={narrative[id]!} id={id === "problem" && project.sections.some(s => s.id === "challenge") ? "challenge" : undefined} />}
       {id === "requirements" && <ProjectEvidence project={project} />}
-      {id === "engineering-process" && <div className="case-process">{project.sections.filter(s => s.id !== "result" && s.id !== "challenge").map(s => <div id={sections.some(([key]) => key === s.id) ? undefined : s.id} key={s.id}><h3>{s.title}</h3><CasePoints items={s.body} /></div>)}</div>}
+      {id === "engineering-process" && <div className="case-workflow">
+        <p className="case-workflow-intro">Project-specific steps and contributions, from the initial task to the documented outcome.</p>
+        <ol className="case-workflow-list">{workflow.map((step, index) => <li key={step.title} id={step.anchor} className="case-workflow-step">
+          <span className="case-workflow-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div><h4>{step.title}</h4><CasePoints items={step.items} /></div>
+        </li>)}</ol>
+      </div>}
       {id === "results" && <>{project.sections.filter(s => s.id === "result").map(s => <CasePoints key={s.id} items={s.body} />)}<p className="documentation-note">{detail?.resultNote}</p></>}
       {id === "my-role" && project.role !== "Personal Project" && <p className="documentation-note">Ownership summary follows the current project record and downloadable résumé. Annotated artifacts should identify the parts and decisions I owned alongside teammates’ deliverables.</p>}
       {id === "takeaway" && detail && <details className="evidence-needed"><summary>Supporting evidence to add</summary><CasePoints items={detail.evidence} /></details>}
@@ -109,7 +116,8 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </div>)}
         </div>
       </div> : <div className="site-shell case-competition">
-        <div className="case-chapter"><div className="case-chapter-heading"><span>01</span><h2>Competition record</h2></div>
+        <div className="case-chapter"><div className="case-chapter-heading"><span>01</span><h2>How I worked</h2></div>
+          <div id="engineering-process" className="case-section"><h3>My contribution</h3><CasePoints items={["Participated as a member of the school STEM Club competition team. The available record does not specify my individual design, fabrication, or testing tasks."]} /></div>
           {project.sections.map(s => <section className="case-section" key={s.id} id={s.id}><h3>{s.title}</h3><CasePoints items={s.body} /></section>)}
           <p className="documentation-note">Design requirements, individual contributions, build records, and test evidence have not yet been provided. This page preserves the existing competition record.</p>
         </div>

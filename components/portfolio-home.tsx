@@ -1,6 +1,5 @@
 import { About } from "./about";
 import { Capabilities } from "./capabilities";
-import { EngineeringProcess } from "./engineering-process";
 import { Experience } from "./experience";
 import { Footer } from "./footer";
 import { HomeMotion } from "./home-motion";
@@ -18,7 +17,6 @@ export function PortfolioHome() {
         <Hero />
         <Experience />
         <ProjectOverview />
-        <EngineeringProcess />
         <Capabilities />
         <Leadership />
         <About />
