@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600&display=swap");
+
 
 /* Homepage-only dark redesign. The original archive and case-study pages stay intact. */
 .portfolio-dark {
@@ -301,8 +303,8 @@
   padding-inline-end:.24em;
   white-space:nowrap;
   color:rgba(168,209,205,.065);
-  font:italic 400 clamp(6rem,19vw,32rem)/1.12 Georgia,'Times New Roman',serif;
-  letter-spacing:.005em;
+  font:normal 600 clamp(6rem,19vw,32rem)/1.12 "Nunito",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  letter-spacing:-.025em;
   text-align:center;
   user-select:none;
 }
