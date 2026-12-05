@@ -122,9 +122,28 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </div>}
       <section id="project-tools" className="site-shell case-tools" aria-label="Tools and methods"><TechnicalLabel>TOOLS / METHODS</TechnicalLabel><div>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div></section>
       <nav className="site-shell case-project-navigation" aria-label="More projects">
-        <Link className="case-previous-project" href={`/projects/${previous.slug}/`}><span><ActionIcon name="previous"/> PREVIOUS PROJECT</span><strong>{previous.title}</strong></Link>
-        <Link className="case-all-projects" href="/projects/"><ActionIcon name="projects"/> All projects</Link>
-        <Link className="next-project" href={`/projects/${next.slug}/`}><span>NEXT PROJECT <ActionIcon name="next"/></span><strong>{next.title}</strong></Link>
+        <div className="case-navigation-heading">
+          <h2>Explore more projects.</h2>
+          <Link className="case-all-projects" href="/projects/"><ActionIcon name="projects"/> All projects</Link>
+        </div>
+        <div className="case-navigation-grid">
+          <Link className="case-previous-project" href={`/projects/${previous.slug}/`}>
+            <div className="case-navigation-card-copy">
+              <span className="case-navigation-direction">Previous project</span>
+              <strong>{previous.title}</strong>
+              <span className="case-navigation-category">{previous.overview.category} · {previous.overview.year}</span>
+            </div>
+            <span className="case-navigation-arrow" aria-hidden="true"><ActionIcon name="previous"/></span>
+          </Link>
+          <Link className="next-project" href={`/projects/${next.slug}/`}>
+            <div className="case-navigation-card-copy">
+              <span className="case-navigation-direction">Next project</span>
+              <strong>{next.title}</strong>
+              <span className="case-navigation-category">{next.overview.category} · {next.overview.year}</span>
+            </div>
+            <span className="case-navigation-arrow" aria-hidden="true"><ActionIcon name="next"/></span>
+          </Link>
+        </div>
       </nav>
     </main><Footer />
   </div>;
