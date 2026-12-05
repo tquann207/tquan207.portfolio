@@ -71,6 +71,8 @@ test("project navigation follows the homepage order and always offers a return",
     assert.match(html, /<ul class="case-points"[^>]*><li>/, "Project narratives use semantic bullet lists");
     assert.ok(html.includes('id="engineering-process"'), "Project-specific process has a stable fragment");
     assert.ok(html.includes("How I worked"), "All project pages explain documented contributions");
+    assert.ok(!html.includes('class="case-subnumber"'), "Section headings have no decorative numbers");
+    assert.ok(!html.includes('class="case-workflow-number"'), "Workflow steps have no decorative numbers");
     if (html.includes('class="case-workflow-list"')) {
       assert.match(html, /<h4>[^<]+<\/h4><ul class="case-points"/, "Workflow steps introduce their own bullet lists");
     }

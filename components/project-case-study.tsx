@@ -56,13 +56,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
     const i = sections.findIndex(([key]) => key === id);
     const label = sections[i][1];
     return <section id={id} key={id} className="case-section" aria-labelledby={`title-${id}`}>
-      <h3 id={`title-${id}`}><span className="case-subnumber">{String(i + 1).padStart(2,"0")}</span>{label}</h3>
+      <h3 id={`title-${id}`}>{label}</h3>
       {narrative[id] && <CasePoints items={narrative[id]!} id={id === "problem" && project.sections.some(s => s.id === "challenge") ? "challenge" : undefined} />}
-      {id === "requirements" && <ProjectEvidence project={project} />}
+      {id === "requirements" && <ProjectEvidence project={project} showFigureNumber={false} />}
       {id === "engineering-process" && <div className="case-workflow">
         <p className="case-workflow-intro">Project-specific steps and contributions, from the initial task to the documented outcome.</p>
-        <ol className="case-workflow-list">{workflow.map((step, index) => <li key={step.title} id={step.anchor} className="case-workflow-step">
-          <span className="case-workflow-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <ol className="case-workflow-list">{workflow.map(step => <li key={step.title} id={step.anchor} className="case-workflow-step">
           <div><h4>{step.title}</h4><CasePoints items={step.items} /></div>
         </li>)}</ol>
       </div>}
@@ -77,8 +76,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
     <main id="main-content" className="case-study" tabIndex={-1}>
       <header className="case-hero site-shell">
         <div className="case-hero__topline">
-          <TechnicalLabel>{detail ? "ENGINEERING CASE STUDY" : "COMPETITION RECORD"} / {project.number}</TechnicalLabel>
-          <span className="case-series">{String(index+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")} PROJECTS</span>
+          <TechnicalLabel>{detail ? "ENGINEERING CASE STUDY" : "COMPETITION RECORD"}</TechnicalLabel>
         </div>
         <div className="case-intro" data-media={media.length > 0}>
           <div className="case-intro-copy">
@@ -103,20 +101,20 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </section>
       </header>
       {detail ? <div className="case-layout site-shell">
-        <details className="case-mobile-index"><summary>Explore case study · 4 chapters</summary><nav aria-label="Case study sections (mobile)">{chapters.map((c,i) => <a href={`#${c.id}`} key={c.id}><span>{String(i+1).padStart(2,"0")}</span>{c.label}</a>)}</nav></details>
+        <details className="case-mobile-index"><summary>Explore case study · 4 chapters</summary><nav aria-label="Case study sections (mobile)">{chapters.map(c => <a href={`#${c.id}`} key={c.id}>{c.label}</a>)}</nav></details>
         <nav className="case-index" aria-label="Case study sections">
-          <span className="technical-label">CASE STUDY / 04</span>
-          {chapters.map((c,i) => <a href={`#${c.id}`} key={c.id}><span>{String(i+1).padStart(2,"0")}</span>{c.label}</a>)}
-          <a href="#project-tools"><span>+</span>Tools &amp; methods</a>
+          <span className="technical-label">CONTENTS</span>
+          {chapters.map(c => <a href={`#${c.id}`} key={c.id}>{c.label}</a>)}
+          <a href="#project-tools">Tools &amp; methods</a>
         </nav>
         <div className="case-sections">
-          {chapters.map((chapter,i) => <div id={chapter.id} className="case-chapter" key={chapter.id}>
-            <div className="case-chapter-heading"><span>{String(i+1).padStart(2,"0")}</span><h2>{chapter.label}</h2></div>
+          {chapters.map(chapter => <div id={chapter.id} className="case-chapter" key={chapter.id}>
+            <div className="case-chapter-heading"><h2>{chapter.label}</h2></div>
             {chapter.items.map(renderSection)}
           </div>)}
         </div>
       </div> : <div className="site-shell case-competition">
-        <div className="case-chapter"><div className="case-chapter-heading"><span>01</span><h2>How I worked</h2></div>
+        <div className="case-chapter"><div className="case-chapter-heading"><h2>How I worked</h2></div>
           <div id="engineering-process" className="case-section"><h3>My contribution</h3><CasePoints items={["Participated as a member of the school STEM Club competition team. The available record does not specify my individual design, fabrication, or testing tasks."]} /></div>
           {project.sections.map(s => <section className="case-section" key={s.id} id={s.id}><h3>{s.title}</h3><CasePoints items={s.body} /></section>)}
           <p className="documentation-note">Design requirements, individual contributions, build records, and test evidence have not yet been provided. This page preserves the existing competition record.</p>
@@ -126,7 +124,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       <nav className="site-shell case-project-navigation" aria-label="More projects">
         <Link className="case-previous-project" href={`/projects/${previous.slug}/`}><span><ActionIcon name="previous"/> PREVIOUS PROJECT</span><strong>{previous.title}</strong></Link>
         <Link className="case-all-projects" href="/projects/"><ActionIcon name="projects"/> All projects</Link>
-        <Link className="next-project" href={`/projects/${next.slug}/`}><span>NEXT PROJECT / {next.number} <ActionIcon name="next"/></span><strong>{next.title}</strong></Link>
+        <Link className="next-project" href={`/projects/${next.slug}/`}><span>NEXT PROJECT <ActionIcon name="next"/></span><strong>{next.title}</strong></Link>
       </nav>
     </main><Footer />
   </div>;
