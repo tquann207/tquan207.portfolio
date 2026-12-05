@@ -301,8 +301,9 @@
   padding-inline-end:.24em;
   white-space:nowrap;
   color:rgba(168,209,205,.065);
-  font:900 clamp(6rem,16vw,24rem)/1 Arial,Helvetica,sans-serif;
-  letter-spacing:-.065em;
+  font:italic 400 clamp(6rem,19vw,32rem)/1.12 Georgia,'Times New Roman',serif;
+  letter-spacing:.005em;
+  text-align:center;
   user-select:none;
 }
 @keyframes hero-background-marquee {
@@ -311,7 +312,7 @@
 }
 @media(max-width:760px) {
   .hero-backdrop-marquee {top:19%;}
-  .hero-backdrop-word {font-size:clamp(4.8rem,20vw,11rem);}
+  .hero-backdrop-word {font-size:clamp(4.8rem,23vw,13rem);}
   .hero-backdrop-light {
     background:
       radial-gradient(ellipse 95% 43% at 55% 20%,rgba(89,207,189,.19),transparent 82%),
@@ -322,3 +323,39 @@
   .hero-backdrop-track {animation:none!important;}
 }
 @media print {.hero-backdrop {display:none!important;}}
+
+/* First screen: fill the viewport below the sticky navigation, without
+   forcing content to clip on short screens or mobile. */
+@media screen {
+  .portfolio-dark .hero-fullbleed > .hero--portrait-led {
+    min-height:calc(100vh - 72px);
+    min-height:calc(100svh - 72px);
+    padding-block:clamp(30px,5vh,76px) clamp(62px,8vh,92px);
+  }
+}
+@media screen and (min-width:761px) {
+  .portfolio-dark .hero-fullbleed > .hero--portrait-led .hero-visual {
+    align-self:center;
+  }
+}
+@media screen and (min-width:761px) and (max-height:820px) {
+  .portfolio-dark .hero-fullbleed > .hero--portrait-led {
+    padding-block:24px 56px;
+  }
+  .portfolio-dark .hero--portrait-led .hero-visual .hero-original-cutout {
+    width:min(85%,450px,calc((100svh - 172px) * .72973));
+  }
+  .portfolio-dark .hero--portrait-led .hero-title {
+    font-size:clamp(2.8rem,min(6.4vw,10vh),6.35rem);
+  }
+  .portfolio-dark .hero--portrait-led .dark-hero-status {margin-top:16px;}
+  .portfolio-dark .hero--portrait-led .hero-focus {margin-block:12px 15px;}
+  .portfolio-dark .hero--portrait-led .hero-actions {margin-top:14px;}
+}
+@media screen and (max-width:760px) {
+  .portfolio-dark .hero-fullbleed > .hero--portrait-led {
+    min-height:calc(100vh - 64px);
+    min-height:calc(100svh - 64px);
+    padding-block:26px 64px;
+  }
+}
