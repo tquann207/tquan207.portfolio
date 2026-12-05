@@ -293,23 +293,37 @@
 .hero-backdrop-track {
   display:flex;
   align-items:center;
-  width:100%;
-  justify-content:center;
+  width:max-content;
+  animation:hero-background-marquee 38s linear infinite;
 }
 .hero-backdrop-word {
   display:block;
   flex:0 0 auto;
-  min-width:0;
+  min-width:100vw;
+  padding-inline-end:clamp(7rem,14vw,16rem);
   white-space:nowrap;
   color:rgba(168,209,205,.065);
-  font:normal 600 clamp(3.8rem,12vw,15rem)/1.12 "Nunito",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  font:normal 600 clamp(2.8rem,9vw,7rem)/1.12 "Nunito",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
   letter-spacing:-.025em;
   text-align:center;
   user-select:none;
 }
+@keyframes hero-background-marquee {
+  from {transform:translate3d(0,0,0);}
+  to {transform:translate3d(-50%,0,0);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-backdrop-track {animation:none!important;width:100%;justify-content:center;}
+  .hero-backdrop-word {min-width:0;padding-inline-end:0;font-size:clamp(1.4rem,6vw,7rem);}
+  .hero-backdrop-word + .hero-backdrop-word {display:none;}
+}
 @media(max-width:760px) {
   .hero-backdrop-marquee {top:19%;}
-  .hero-backdrop-word {font-size:clamp(2.4rem,13vw,7rem);}
+  .hero-backdrop-track {animation-duration:30s;}
+  .hero-backdrop-word {font-size:clamp(2rem,10vw,4.5rem);padding-inline-end:clamp(5rem,14vw,8rem);}
+  @media(prefers-reduced-motion:reduce) {
+    .hero-backdrop-word {font-size:clamp(1.2rem,6vw,4.5rem);padding-inline-end:0;}
+  }
   .hero-backdrop-light {
     background:
       radial-gradient(ellipse 95% 43% at 55% 20%,rgba(89,207,189,.19),transparent 82%),
