@@ -6,8 +6,22 @@ import { TechnicalLabel } from "./technical-label";
 
 export function Hero() {
   return (
-    <section className="hero site-shell hero--portrait-led" aria-labelledby="hero-title">
-      <span className="hero-backdrop-word" aria-hidden="true">ENGINEERING</span>
+    <section className="hero-fullbleed" aria-labelledby="hero-title">
+      <input type="checkbox" id="hero-pause-motion" className="hero-motion-toggle sr-only" />
+      <label htmlFor="hero-pause-motion" className="hero-motion-control">
+        <span className="hero-motion-icon" aria-hidden="true" />
+        Pause background motion
+      </label>
+      <div className="hero-backdrop" aria-hidden="true">
+        <div className="hero-backdrop-light" />
+        <div className="hero-backdrop-marquee">
+          <div className="hero-backdrop-track">
+            <span className="hero-backdrop-word">ENGINEERING</span>
+            <span className="hero-backdrop-word">ENGINEERING</span>
+          </div>
+        </div>
+      </div>
+      <div className="hero site-shell hero--portrait-led">
       <div className="hero-copy">
         <TechnicalLabel>ENGINEERING PORTFOLIO</TechnicalLabel>
         <div className="dark-hero-status"><i aria-hidden="true" /> OPEN TO SUMMER 2027 CO-OP</div>
@@ -41,13 +55,13 @@ export function Hero() {
         </div>
       </div>
       <figure className="hero-visual">
-        <div className="hero-portrait-halo" aria-hidden="true" />
         <div className="portrait-panel hero-original-cutout">
           {profile.profileImage ? <HeroPortrait src={profile.profileImage} /> : null}
         </div>
         <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>MECHANICAL</span><span>DESIGN.</span></strong></figcaption>
       </figure>
       <a className="hero-scroll-cue" href="#experience" aria-label="Scroll to engineering experience"><span className="hero-scroll-mouse" aria-hidden="true"/><span>SCROLL TO EXPLORE</span></a>
+      </div>
     </section>
   );
 }
