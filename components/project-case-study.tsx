@@ -76,10 +76,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         <div className="case-hero__topline">
           <TechnicalLabel>{detail ? "ENGINEERING CASE STUDY" : "COMPETITION RECORD"}</TechnicalLabel>
         </div>
+        <div className="case-title-block">
+          <span className="case-eyebrow">{project.overview.category} / {project.overview.year}</span>
+          <h1 className="case-page-title">{project.title}</h1>
+        </div>
         <div className="case-intro" data-media={media.length > 0 || Boolean(detail)}>
           <div className="case-intro-copy">
-            <span className="case-eyebrow">{project.overview.category} / {project.overview.year}</span>
-            <h1>{project.title}</h1>
             <p className="case-summary">{project.summary}</p>{project.source && <p className="case-source">{project.source}</p>}
             <div className="project-categories">{project.categories.map(c => <span key={c}>{c}</span>)}</div>
             <dl className="case-metadata" style={{"--metadata-count":metadata.length} as React.CSSProperties}>{metadata.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>

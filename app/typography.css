@@ -1,0 +1,68 @@
+/* Shared typography tokens — all pages. The decorative marquee is exempt. */
+:root {
+  --type-family: Arial, Helvetica, sans-serif;
+  --type-h1: clamp(2.125rem, 4.5vw, 3.75rem);
+  --type-h2: clamp(1.75rem, 2.6vw, 2.25rem);
+  --type-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --type-h4: clamp(1.125rem, 1.4vw, 1.25rem);
+  --type-body: 1.125rem;
+  --type-secondary: 1rem;
+  --type-label: .875rem;
+  --type-metric: clamp(1.5rem, 2.8vw, 2.5rem);
+  --type-heading-weight: 700;
+  --type-display-tracking: -.03em;
+  --type-heading-tracking: -.015em;
+  --type-body-leading: 1.65;
+  --type-paragraph-gap: .75em;
+}
+body {font-family:var(--type-family);font-size:var(--type-body);line-height:var(--type-body-leading);letter-spacing:normal;}
+.portfolio-dark :is(h1,h2,h3,h4,h5,h6) {
+  font-family:var(--type-family);font-weight:var(--type-heading-weight);
+  word-break:normal;overflow-wrap:normal;hyphens:none;white-space:normal;word-spacing:normal;min-width:0;
+}
+.portfolio-dark h1 {font-size:var(--type-h1);line-height:1.12;letter-spacing:var(--type-display-tracking);}
+.portfolio-dark h2 {font-size:var(--type-h2);line-height:1.25;letter-spacing:var(--type-heading-tracking);}
+.portfolio-dark h3 {font-size:var(--type-h3);line-height:1.3;letter-spacing:var(--type-heading-tracking);}
+.portfolio-dark h4 {font-size:var(--type-h4);line-height:1.4;letter-spacing:var(--type-heading-tracking);}
+.portfolio-dark :is(p,li) {word-spacing:normal;overflow-wrap:break-word;word-break:normal;}
+.portfolio-dark p + p {margin-top:var(--type-paragraph-gap);}
+.portfolio-dark .dark-section-header > div,.portfolio-dark .dark-section-header > p {min-width:0;}
+.portfolio-dark .dark-section-header h2,.portfolio-dark .section-heading h2,.portfolio-dark .about-copy h2,.portfolio-dark .leadership-story h2,.portfolio-dark .dark-contact-intro h2,.portfolio-dark .archive-group-heading,.portfolio-dark .resume-web h2 {
+  font-size:var(--type-h2);line-height:1.25;letter-spacing:var(--type-heading-tracking);font-weight:var(--type-heading-weight);
+}
+.portfolio-dark .about-copy h2 {max-width:24ch;}
+.portfolio-dark.archive-dark .dark-section-header h1,.portfolio-dark.resume-web h1 {font-size:var(--type-h1);line-height:1.12;letter-spacing:var(--type-display-tracking);}
+.portfolio-dark .dark-section-header p,.portfolio-dark .hero-focus,.portfolio-dark .about-prose p,.portfolio-dark .leadership-story > p:not(.leadership-meta),.portfolio-dark .dark-contact-intro p,.portfolio-dark .audit-experience > p:not(.audit-experience-note),.portfolio-dark .audit-experience-workstreams p,.portfolio-dark .engineering-card-body > p:not(.engineering-card-role),.portfolio-dark.resume-web main li,.portfolio-dark.resume-web main p {
+  font-size:var(--type-body);line-height:var(--type-body-leading);letter-spacing:normal;
+}
+.portfolio-dark .hero--portrait-led .hero-title {font-family:var(--type-family);font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;overflow-wrap:normal;word-break:normal;}
+.portfolio-dark .hero--portrait-led .hero-title .hero-name {font-size:clamp(1.4rem,2.6vw,2.4rem);font-weight:600;line-height:1.2;letter-spacing:var(--type-heading-tracking);}
+.portfolio-dark .hero--portrait-led .hero-visual .hero-design-signature strong span,
+.portfolio-dark .hero--portrait-led .hero-visual .hero-design-signature strong span:last-child {font-size:clamp(1.4rem,3.1vw,3.1rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;word-break:normal;overflow-wrap:normal;}
+.portfolio-dark .hero-affiliation strong {font-size:var(--type-secondary);line-height:1.4;}
+.portfolio-dark .hero-affiliation span {font-size:var(--type-label);line-height:1.45;}
+.portfolio-dark .engineering-card-body h3,.portfolio-dark .audit-experience header h3,.portfolio-dark .skill-group h3,.portfolio-dark .early-project-list h3,.portfolio-dark.resume-web h3 {font-size:var(--type-h3);line-height:1.3;letter-spacing:var(--type-heading-tracking);overflow-wrap:normal;word-break:normal;}
+.portfolio-dark .audit-experience-workstreams h4,.portfolio-dark .audit-experience-contributions strong {font-size:var(--type-h4);line-height:1.4;letter-spacing:var(--type-heading-tracking);}
+.portfolio-dark .engineering-card-highlight strong,.portfolio-dark .audit-experience-metrics strong {font-size:var(--type-metric);line-height:1.2;letter-spacing:-.025em;overflow-wrap:normal;word-break:normal;}
+.portfolio-dark .engineering-card-meta,.portfolio-dark .engineering-card-status,.portfolio-dark .engineering-card-art-label,.portfolio-dark .dark-kicker,.portfolio-dark .technical-label,.portfolio-dark .section-note,.portfolio-dark .dark-hero-status,.portfolio-dark .footer-contact__eyebrow {font-family:var(--type-family);font-size:var(--type-label);line-height:1.5;letter-spacing:.035em;}
+.portfolio-dark .engineering-card-body .engineering-card-role,.portfolio-dark .engineering-card-highlight span,.portfolio-dark .audit-experience-metrics span,.portfolio-dark .audit-experience-contributions > a > span,.portfolio-dark .audit-experience header p,.portfolio-dark .audit-experience-note,.portfolio-dark .skill-group li,.portfolio-dark .skill-evidence a,.portfolio-dark .leadership-meta,.portfolio-dark .awards-list li,.portfolio-dark .about-aside dd,.portfolio-dark .early-project-list p,.portfolio-dark .figure-note,.portfolio-dark .footer-contact__links strong,.portfolio-dark .footer-contact__links a > span,.portfolio-dark .footer-resume-download,.portfolio-dark .hero-contact,.portfolio-dark .button,.portfolio-dark .engineering-card-link,.portfolio-dark .audit-experience-link {font-size:var(--type-secondary);line-height:1.5;letter-spacing:normal;}
+.portfolio-dark .about-aside dt,.portfolio-dark .footer-bottom span,.portfolio-dark .footer-bottom nav a,.portfolio-dark .footer-back-top,.portfolio-dark .nav-links {font-family:var(--type-family);font-size:var(--type-label);line-height:1.5;}
+.portfolio-dark .footer-contact__links strong {overflow-wrap:anywhere;}
+.portfolio-dark .hero-affiliation > div,.portfolio-dark .engineering-card-body,.portfolio-dark .audit-experience header > div,.portfolio-dark .audit-experience-contributions > a,.portfolio-dark .audit-experience-workstreams > div,.portfolio-dark .early-project-list article > div {min-width:0;}
+.portfolio-dark .engineering-card-body {gap:12px;}
+.portfolio-dark .engineering-card-body h3 a {display:block;}
+.portfolio-dark .skill-group li,.portfolio-dark .project-categories span,.portfolio-dark .case-tools > div span {max-width:100%;white-space:normal;overflow-wrap:break-word;}
+@media(max-width:1100px) {.portfolio-dark .engineering-card-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px) {
+  :root {--type-h1:clamp(2rem,6.7vw,2.625rem);--type-h2:clamp(1.65rem,5vw,1.9rem);--type-h3:1.375rem;--type-h4:1.125rem;--type-body:1.0625rem;--type-secondary:1rem;--type-label:.875rem;--type-metric:clamp(1.35rem,5.5vw,1.85rem);}
+  .portfolio-dark .engineering-card-grid {grid-template-columns:minmax(0,1fr);}
+  .portfolio-dark .hero--portrait-led .hero-title {font-size:clamp(2.65rem,9vw,4.25rem);}
+  .portfolio-dark .hero--portrait-led .hero-visual .hero-design-signature strong span,.portfolio-dark .hero--portrait-led .hero-visual .hero-design-signature strong span:last-child {font-size:clamp(1.25rem,4.8vw,2rem);}
+  .portfolio-dark .hero-affiliation {min-width:0;}
+  .portfolio-dark .hero-actions {flex-wrap:wrap;}
+  .portfolio-dark .hero-actions > a {white-space:normal;min-width:0;}
+}
+@media(max-width:400px) {
+  .portfolio-dark .audit-experience header {grid-template-columns:minmax(0,1fr);}
+  .portfolio-dark .early-project-list h3 {font-size:var(--type-h4);}
+}

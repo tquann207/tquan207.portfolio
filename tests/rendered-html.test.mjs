@@ -138,3 +138,15 @@ test("audit changes: current resume, featured selection and dark archive", {skip
  assert.ok(resume.includes("Nov 2026")&&resume.includes("120 readings"));
  assert.ok(home.includes('href="/tquan207.portfolio/resume/"')||home.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"'));
 });
+
+test("case study titles occupy a full-width heading block", {skip: !standalone}, () => {
+  const root=fileURLToPath(new URL("../out/", import.meta.url));
+  const dirs=readdirSync(join(root,"projects"),{withFileTypes:true}).filter(e=>e.isDirectory()&&existsSync(join(root,"projects",e.name,"index.html")));
+  assert.equal(dirs.length,10);
+  for(const entry of dirs){
+    const html=readFileSync(join(root,"projects",entry.name,"index.html"),"utf8");
+    const title=html.match(/<h1 class="case-page-title">([^<]+)<\/h1>/);
+    assert.ok(title,entry.name+": shared title class and unsplit text");
+    assert.ok(html.indexOf('class="case-title-block"')<html.indexOf('class="case-intro"'),entry.name+": title precedes split layout");
+  }
+});
