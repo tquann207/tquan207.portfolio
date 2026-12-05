@@ -5,6 +5,7 @@ import { getCaseDetails, getProjectWorkflow } from "@/content/case-studies";
 import { withBasePath } from "@/content/site-config";
 import { Footer } from "./footer";
 import { Navbar } from "./navbar";
+import { ProjectDrawing } from "./home-projects";
 import { ProjectEvidence } from "./project-evidence";
 import { ProjectMediaSlider } from "./project-media-slider";
 import { ProjectReturnBar } from "./project-return";
@@ -14,13 +15,13 @@ import "./case-study-dark.css";
 const sections = [
   ["problem", "Problem"], ["requirements", "Requirements"], ["my-role", "My role"],
   ["engineering-process", "How I worked"], ["design-decisions", "Design decisions"],
-  ["build", "Build"], ["validation", "Validation"], ["results", "Results"],
+  ["build", "Build"], ["validation", "Validation"], ["results", "Results & limitations"],
   ["iteration", "Failure / iteration"], ["takeaway", "Engineering takeaway"],
 ] as const;
 
 const chapters = [
   { id: "overview", label: "Context & objectives", items: ["problem", "my-role", "requirements"] },
-  { id: "development", label: "Design & development", items: ["engineering-process", "design-decisions", "build"] },
+  { id: "development", label: "Design & development", items: ["engineering-process"] },
   { id: "verification", label: "Testing & results", items: ["validation", "results"] },
   { id: "reflection", label: "Iteration & takeaway", items: ["iteration", "takeaway"] },
 ];
@@ -45,7 +46,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const media = project.media?.filter(item => item.src) ?? [];
-  const metadata = [["My role", project.role], ...(project.teamSize ? [["Team", project.teamSize]] : []), ["Timeline", project.timeline], ["Location", project.location]];
+  const metadata = [["My role", project.role], ...(project.status ? [["Status", project.status]] : []), ...(project.teamSize ? [["Team", project.teamSize]] : []), ["Timeline", project.timeline], ["Location", project.location]];
   const narrative: Record<string, string[] | undefined> = detail ? {
     problem: detail.problem, "my-role": detail.ownership,
     "design-decisions": detail.decisions, build: detail.build, validation: detail.validation,
@@ -60,14 +61,11 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       {narrative[id] && <CasePoints items={narrative[id]!} id={id === "problem" && project.sections.some(s => s.id === "challenge") ? "challenge" : undefined} />}
       {id === "requirements" && <ProjectEvidence project={project} showFigureNumber={false} />}
       {id === "engineering-process" && <div className="case-workflow">
-        <p className="case-workflow-intro">Project-specific steps and contributions, from the initial task to the documented outcome.</p>
         <ol className="case-workflow-list">{workflow.map(step => <li key={step.title} id={step.anchor} className="case-workflow-step">
           <div><h4>{step.title}</h4><CasePoints items={step.items} /></div>
         </li>)}</ol>
       </div>}
-      {id === "results" && <>{project.sections.filter(s => s.id === "result").map(s => <CasePoints key={s.id} items={s.body} />)}<p className="documentation-note">{detail?.resultNote}</p></>}
-      {id === "my-role" && project.role !== "Personal Project" && <p className="documentation-note">Ownership summary follows the current project record and downloadable résumé. Annotated artifacts should identify the parts and decisions I owned alongside teammates’ deliverables.</p>}
-      {id === "takeaway" && detail && <details className="evidence-needed"><summary>Supporting evidence to add</summary><CasePoints items={detail.evidence} /></details>}
+      {id === "results" && <p className="case-result-text">{detail?.resultNote}</p>}
     </section>;
   }
 
@@ -78,17 +76,17 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         <div className="case-hero__topline">
           <TechnicalLabel>{detail ? "ENGINEERING CASE STUDY" : "COMPETITION RECORD"}</TechnicalLabel>
         </div>
-        <div className="case-intro" data-media={media.length > 0}>
+        <div className="case-intro" data-media={media.length > 0 || Boolean(detail)}>
           <div className="case-intro-copy">
             <span className="case-eyebrow">{project.overview.category} / {project.overview.year}</span>
             <h1>{project.title}</h1>
-            <p className="case-summary">{project.summary}</p>
+            <p className="case-summary">{project.summary}</p>{project.source && <p className="case-source">{project.source}</p>}
             <div className="project-categories">{project.categories.map(c => <span key={c}>{c}</span>)}</div>
             <dl className="case-metadata" style={{"--metadata-count":metadata.length} as React.CSSProperties}>{metadata.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </div>
           {media.length > 0 ? <section className="case-media" aria-label="Project images">
             <ProjectMediaSlider projectNumber={project.number} slides={media.map(item => ({src:withBasePath(item.src),alt:item.alt,label:item.label ?? project.title}))} />
-          </section> : <aside className="case-quick-panel" aria-label="Project snapshot">
+          </section> : detail ? <figure className="case-concept-art"><ProjectDrawing slug={project.slug}/><figcaption>Concept illustration · not actual CAD or test evidence</figcaption></figure> : <aside className="case-quick-panel" aria-label="Project snapshot">
             <div className="case-panel-label"><span>PROJECT SNAPSHOT</span><ActionIcon name="document" /></div>
             <strong>{project.overview.highlight.value}</strong>
             <p>{project.overview.highlight.label}</p>
@@ -96,7 +94,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </aside>}
         </div>
         <section className="case-metric-band" aria-label="Project metrics">
-          <div className="case-panel-label"><span>PROJECT AT A GLANCE</span><span>SCOPE &amp; REPORTED OUTCOMES</span></div>
+          <div className="case-panel-label"><span>PROJECT AT A GLANCE</span><span>SCOPE &amp; STATUS</span></div>
           <ProjectMetrics project={project} />
         </section>
       </header>
@@ -115,9 +113,8 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </div>
       </div> : <div className="site-shell case-competition">
         <div className="case-chapter"><div className="case-chapter-heading"><span className="case-chapter-number" aria-hidden="true">01</span><h2>How I worked</h2></div>
-          <div id="engineering-process" className="case-section"><h3>My contribution</h3><CasePoints items={["Participated as a member of the school STEM Club competition team. The available record does not specify my individual design, fabrication, or testing tasks."]} /></div>
+          <div id="engineering-process" className="case-section"><h3>My contribution</h3><CasePoints items={["Participated as a member of the school STEM Club competition team."]} /></div>
           {project.sections.map(s => <section className="case-section" key={s.id} id={s.id}><h3>{s.title}</h3><CasePoints items={s.body} /></section>)}
-          <p className="documentation-note">Design requirements, individual contributions, build records, and test evidence have not yet been provided. This page preserves the existing competition record.</p>
         </div>
       </div>}
       <section id="project-tools" className="site-shell case-tools" aria-label="Tools and methods"><TechnicalLabel><span className="case-tools-number" aria-hidden="true">{detail ? "05" : "02"}</span> TOOLS / METHODS</TechnicalLabel><div>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div></section>

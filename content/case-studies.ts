@@ -1,154 +1,477 @@
 import type { Project } from "./site";
-
-export type Requirement = { check: string; specification: string; basis: string };
-export type CaseDetails = {
-  problem: string[];
-  requirements: Requirement[];
-  ownership: string[];
-  decisions: string[];
-  build: string[];
-  validation: string[];
-  iteration: string[];
-  takeaway: string[];
-  evidence: string[];
-  resultNote: string;
-};
-
-// Editorial restructuring of the existing public portfolio and current and earlier resumes, not new test evidence.
-// Missing task ownership, test protocols, and artifacts are identified explicitly.
-const details: Record<string, CaseDetails> = {
-  "nvh-test-rig": {
-    problem: ["Compare vibration isolation between rigid, rubber, and isolator mounts using a controlled DC motor + ERW test rig.", "The project connects mechanical mounting choices with measured vibration and motor speed."],
-    requirements: [
-      { check: "Excitation", specification: "DC motor + ERW", basis: "Controlled excitation described in an earlier résumé" },
-      { check: "Mount comparison", specification: "Rigid / rubber / isolator", basis: "Three interchangeable mounting conditions" },
-      { check: "Vibration sensing", specification: "ADXL345 over I2C", basis: "Accelerometer integrated with ESP32 acquisition" },
-      { check: "Speed measurement", specification: "Hall sensor / RPM", basis: "Time-aligned speed and vibration data" },
-      { check: "Analysis", specification: "RMS / peak and FFT", basis: "Methods used to compare vibration versus speed" },
-    ],
-    ownership: ["Engineered the controlled validation rig as a personal project.", "Integrated synchronized ESP32 data acquisition with the ADXL345 and Hall sensor.", "Quantified vibration versus speed using RMS/peak metrics and FFT."],
-    decisions: ["The design combines controlled ERW excitation with interchangeable mounts so mounting behavior can be compared.", "Pairing acceleration with RPM connects vibration measurements to the motor's operating speed."],
-    build: ["Excitation: DC motor + ERW.", "Interchangeable mounts: rigid, rubber, and isolator.", "Data acquisition: ESP32 with an ADXL345 accelerometer over I2C.", "Speed measurement: Hall sensor for RPM."],
-    validation: ["The comparison uses time-aligned vibration and speed data.", "RMS and peak metrics describe vibration amplitude, while FFT analysis provides a frequency-domain comparison across mounting conditions."],
-    iteration: ["The project is ongoing.", "Specific mount revisions and before/after measurements have not been provided."],
-    takeaway: ["Mechanical isolation, sensor integration, and signal analysis form one test workflow: acquire vibration alongside RPM, then compare mounting conditions using consistent metrics."],
-    evidence: ["Rig overview and the three mounting configurations", "ESP32 acquisition code and sensor wiring", "Time-aligned acceleration/RPM logs", "RMS, peak, and FFT comparison plots"],
-    resultNote: "The earlier résumé documents the rig, acquisition system, and analysis methods. It does not provide numerical isolation improvements or identify a best-performing mount; the values above describe project scope and methods.",
-  },
+export type Requirement = {check:string;specification:string;basis:string};
+type WorkflowStep = {title:string;items:string[];anchor?:string};
+export type CaseDetails = {problem:string[];requirements:Requirement[];ownership:string[];decisions:string[];build:string[];validation:string[];iteration:string[];takeaway:string[];evidence:string[];resultNote:string};
+type Entry = {problem:string[];ownership:string[];requirements:Requirement[];steps:WorkflowStep[];validation:string[];result:string;iteration:string[];takeaway:string[]};
+const entries:Record<string,Entry>={
   "smart-delivery-box": {
-    problem: ["The enclosure needed to accommodate 30 × 30 × 40 cm parcels while supporting a reliable latch and sensor integration.", "The mechanical work had to move beyond a visual mockup and into measurable performance."],
-    requirements: [
-      { check: "Parcel fit", specification: "30 × 30 × 40 cm", basis: "Parcel envelope in the project brief" },
-      { check: "Fabrication", specification: "±0.5 mm", basis: "Stated CAD/DXF tolerance; inspection record not supplied" },
-      { check: "Latch cycling", specification: "600 cycles", basis: "Reported test extent; acceptance criterion not supplied" },
-      { check: "Retention", specification: "60 N", basis: "Test load; hold duration and pass criterion not supplied" },
-      { check: "Drop", specification: "1 m / 5 kg payload", basis: "Test condition; orientation and damage criterion not supplied" },
-      { check: "Insertion", specification: "200 trials", basis: "Reported trial count; raw false-trigger log not supplied" },
+    "problem": [
+      "Develop a physical parcel enclosure with repeatable access, fit and latch/sensor integration."
     ],
-    ownership: ["I led a four-person team at the RevolutionUC Hackathon through mechanical enclosure development and delivery of parametric CAD/DXF files.", "I executed the latch, retention, drop, and insertion tests, then used test logs to drive design iterations.", "The enclosure and integrated system were team deliverables; individual electronics responsibilities are not specified in the current record."],
-    decisions: ["The documented design uses laser-cut wood and acrylic with a parametric CAD/DXF workflow.", "The record does not yet explain why these materials and the latch geometry were selected over alternatives."],
-    build: ["Laser-cut wood and acrylic enclosure with an integrated latch and sensors.", "Parametric geometry was exported as DXF for fabrication.", "Detailed drawings, joint construction, and the bill of materials are not yet published."],
-    validation: ["Reported latch cycling: 600 cycles.", "Reported retention test: 60 N.", "Reported drop test: 1 m with a 5 kg payload.", "Reported insertion testing: 200 trials.", "These describe test conditions and scope; they do not establish that every test passed."],
-    iteration: ["The existing project record says test logs guided changes that reduced false triggers below 2%.", "The original failure mechanism, exact modification, before/after counts, and retest conditions are still needed to explain that improvement."],
-    takeaway: ["The case connects parcel-fit requirements, fabrication tolerances, and mechanical tests with sensor behavior.", "A documented change followed by a repeat test would complete the engineering argument."],
-    evidence: ["Enclosure photo with latch and sensor locations annotated", "CAD/DXF drawing with the stated fit and tolerance", "Cycle, retention, and drop-test setup photos", "Insertion log and one before/after design revision"],
-    resultNote: "The <2% false-trigger rate is reported in the résumé. The raw log and denominator for that rate have not been provided; do not assume the 200 insertion trials are its denominator.",
+    "ownership": [
+      "I led a four-person team, prepared parametric CAD/DXF files, and executed the mechanical and insertion tests. The integrated enclosure was a team deliverable."
+    ],
+    "requirements": [
+      {
+        "check": "Parcel envelope",
+        "specification": "30 × 30 × 40 cm",
+        "basis": "Design input"
+      },
+      {
+        "check": "Dimensional tolerance",
+        "specification": "±0.5 mm",
+        "basis": "CAD/DXF specification, not a measured production tolerance"
+      },
+      {
+        "check": "Retention",
+        "specification": "60 N",
+        "basis": "Applied test load"
+      },
+      {
+        "check": "Drop",
+        "specification": "1 m with 5 kg payload",
+        "basis": "Test condition"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Enclosure geometry",
+        "items": [
+          "I sized the wood/acrylic enclosure around the parcel envelope and prepared parametric drawings for laser cutting."
+        ],
+        "anchor": "design"
+      },
+      {
+        "title": "Prototype integration",
+        "items": [
+          "The team integrated the latch and sensors into the fabricated enclosure."
+        ]
+      },
+      {
+        "title": "Test-informed revision",
+        "items": [
+          "I used latch, retention, drop and insertion test data to guide mechanical changes addressing false triggers."
+        ]
+      }
+    ],
+    "validation": [
+      "I performed 600 latch cycles, a 60 N retention test, a 1 m drop with a 5 kg payload, and 200 insertion trials."
+    ],
+    "result": "These figures describe test scope. I used the observations to refine the design; a complete pass/fail summary and reproducible false-trigger-rate calculation are not published.",
+    "iteration": [
+      "Insertion and latch observations guided design revisions."
+    ],
+    "takeaway": [
+      "The project connected fit, fabrication constraints and functional testing in one design workflow."
+    ]
+  },
+  "nvh-test-rig": {
+    "problem": [
+      "Compare vibration response for rigid, rubber and isolator mounts under motor excitation."
+    ],
+    "ownership": [
+      "This is an ongoing personal project involving a motor-driven test-rig design, ESP32-based instrumentation and vibration analysis."
+    ],
+    "requirements": [
+      {
+        "check": "Mount conditions",
+        "specification": "Rigid / rubber / isolator",
+        "basis": "Comparison scope"
+      },
+      {
+        "check": "Acceleration",
+        "specification": "ADXL345 over I2C",
+        "basis": "Sensor interface"
+      },
+      {
+        "check": "Motor speed",
+        "specification": "Hall sensor / RPM",
+        "basis": "Operating condition"
+      },
+      {
+        "check": "Analysis",
+        "specification": "RMS / peak / FFT",
+        "basis": "Response metrics"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Excitation and mount concept",
+        "items": [
+          "Designed the DC motor + ERW rig around interchangeable mounting conditions."
+        ],
+        "anchor": "rig-design"
+      },
+      {
+        "title": "Measurement system",
+        "items": [
+          "Integrated ESP32-based acceleration and RPM acquisition using an ADXL345 and Hall sensor."
+        ],
+        "anchor": "data-acquisition"
+      },
+      {
+        "title": "Signal processing",
+        "items": [
+          "Used RMS, peak and frequency-domain analysis methods to compare vibration against speed."
+        ],
+        "anchor": "signal-analysis"
+      }
+    ],
+    "validation": [
+      "The measurement approach pairs acceleration with motor speed to compare response across mounts."
+    ],
+    "result": "Ongoing study. I have not published comparative results, sampling settings or a best-performing mount. Response amplitude alone does not establish transmissibility.",
+    "iteration": [
+      "Consistent excitation, sensor placement, speed, acquisition settings and mounting boundary conditions are essential to a defensible comparison."
+    ],
+    "takeaway": [
+      "The project connects mechanical test setup with instrumentation and signal analysis."
+    ]
   },
   "hybrid-health-supply-network": {
-    problem: ["Develop a testable interface for a drone-enabled medical supply hub concept, with fit, load, drop, and usability translated into measurable requirements.", "The current record does not describe the intended deployment setting or user research."],
-    requirements: [
-      { check: "Requirement definition", specification: "7 measurable requirements", basis: "Full verification matrix not yet published" },
-      { check: "Verification coverage", specification: "Fit / load / drop / usability", basis: "Categories documented in the project record" },
-      { check: "Drop", specification: "3 ft", basis: "Prototype test height; acceptance criterion not supplied" },
-      { check: "Load", specification: "5 lb", basis: "Earlier project record; duration and pass criterion not supplied" },
-      { check: "Structural load characterization", specification: "Upward and downward loading", basis: "Current résumé describes testing in two directions" },
+    "problem": [
+      "Develop a mechanical payload interface for a drone-enabled medical-supply concept, not a deployed delivery network."
     ],
-    ownership: ["I directed the four-member team in defining seven measurable requirements.", "Built the verification matrix.", "Used a weighted decision matrix to select concepts.", "Fabricated structural prototypes using multiple polymer materials and evaluated their load capacity under upward and downward loading.", "The broader supply-hub concept was a team project; the current record does not assign every subsystem to an individual."],
-    decisions: ["A weighted decision matrix supported concept selection.", "The alternatives, criteria, weights, and scores are not yet public, so the preferred concept cannot be independently traced to the matrix."],
-    build: ["3D-printed structural prototypes using multiple polymer materials for a drone-enabled medical supply platform.", "This is a concept and interface prototype; the record does not establish a deployed delivery network or a flight-validated drone system."],
-    validation: ["Evaluated load capacity under upward and downward loading to characterize structural performance and identify failure limits.", "The earlier project record also reports a 3-ft drop test and a 5-lb load test on the interface prototype.", "Specific polymer grades, test setup, sample count, acceptance thresholds, and result sheets have not yet been published."],
-    iteration: ["After overload failure, redesigned the underside payload-mount geometry from two support legs to four mounting points to distribute load more evenly across the drone structure.", "The current résumé does not quantify the post-redesign load capacity or report a verified retest result."],
-    takeaway: ["The engineering value is the connection between measurable requirements, concept selection, structural testing, and redesign informed by overload failure.", "Publishing the actual matrices would make that decision process inspectable."],
-    evidence: ["Seven-row verification matrix with criteria and result status", "Weighted decision matrix with alternatives and rationale", "Interface CAD and 3D-printed prototype photo", "Drop/load setup and test record"],
-    resultNote: "Seven requirements and four team members describe project scope. Two loading directions and the redesign from two support legs to four mounting points are documented in the current résumé. Earlier drop and load values describe test conditions, not verified pass/fail results. No numerical improvement in load capacity is claimed.",
+    "ownership": [
+      "I led the mechanical work in a four-member team, defined requirements, fabricated polymer structural prototypes, evaluated loading and redesigned the underside mount."
+    ],
+    "requirements": [
+      {
+        "check": "Design criteria",
+        "specification": "7 measurable requirements",
+        "basis": "Mechanical and usability scope"
+      },
+      {
+        "check": "Structural loading",
+        "specification": "Upward and downward",
+        "basis": "Test directions"
+      },
+      {
+        "check": "Mounting strategy",
+        "specification": "Two support legs, then four mounting points",
+        "basis": "Design revision"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Select a concept",
+        "items": [
+          "I translated system needs into measurable requirements and used a weighted decision matrix for concept selection."
+        ]
+      },
+      {
+        "title": "Prototype the interface",
+        "items": [
+          "I fabricated 3D-printed structural prototypes using multiple polymer materials."
+        ],
+        "anchor": "prototype"
+      },
+      {
+        "title": "Evaluate structural behavior",
+        "items": [
+          "I evaluated upward and downward loading to identify structural failure limits."
+        ]
+      },
+      {
+        "title": "Revise the load path",
+        "items": [
+          "After overload failure, I replaced two support legs with four mounting points to distribute load more evenly across the drone structure."
+        ],
+        "anchor": "redesign"
+      }
+    ],
+    "validation": [
+      "Structural prototypes were evaluated under upward and downward loading. Overload failure motivated the geometry change."
+    ],
+    "result": "A comparable post-redesign load test is needed before claiming increased load capacity.",
+    "iteration": [
+      "Actual load distribution depends on stiffness, contact and boundary conditions; equal load sharing is not assumed."
+    ],
+    "takeaway": [
+      "An observed failure can drive a concrete geometry decision, but the revised design still needs comparable verification."
+    ]
   },
   "f-race": {
-    problem: ["Provide part and assembly drawings that communicate fabrication intent, and support structural design updates using simulation and trial-run observations.", "Detailed competition constraints and a quantitative performance target are not yet documented."],
-    requirements: [
-      { check: "Fabrication documentation", specification: "Part and assembly drawings", basis: "AutoCAD and revision control documented" },
-      { check: "Structural analysis", specification: "SolidWorks Simulation / FEA", basis: "Analysis support; load cases and boundaries not supplied" },
-      { check: "Performance criterion", specification: "To document", basis: "Issue definition and test protocol not supplied" },
+    "problem": [
+      "Communicate fabrication intent through part and assembly drawings and support structural design updates."
     ],
-    ownership: ["Produced AutoCAD part and assembly drawings and maintained drawing revisions.", "Supported technical experts with SolidWorks Simulation.", "Implemented design updates.", "The structural analysis and complete vehicle were collaborative work; my role was drawing production and analysis support."],
-    decisions: ["Drawings and simulation supported structural updates.", "The specific geometry change, competing options, and analysis assumptions have not yet been documented."],
-    build: ["Part and assembly drawings supported team fabrication.", "Materials, manufacturing processes, and the complete hardware specification are not available in the current record."],
-    validation: ["The existing summary references trial-run observations and physical correlation.", "Quantitative test conditions and simulation-to-test comparisons are still needed."],
-    iteration: ["The portfolio reports that implemented changes reduced performance issues by 40%.", "The failure categories, baseline count, revised count, and number of trials are not yet provided."],
-    takeaway: ["This case can show how controlled drawing revisions and analysis support inform physical design updates.", "The strongest next evidence is one traceable revision tied to a test observation."],
-    evidence: ["Part/assembly drawing with revision history", "FEA plot with units, loads, restraints, mesh, and interpretation", "Original and revised geometry", "Trial-run log defining the reported 40% reduction"],
-    resultNote: "*40% is an existing reported claim, not independently verified in this audit. Its calculation and baseline are missing. Judges and audience counts are presentation context, not engineering performance.",
+    "ownership": [
+      "I produced AutoCAD drawings, maintained revisions and supported technical specialists using SolidWorks Simulation. The complete vehicle and analysis were collaborative work."
+    ],
+    "requirements": [
+      {
+        "check": "Documentation",
+        "specification": "Part and assembly drawings",
+        "basis": "Fabrication communication"
+      },
+      {
+        "check": "Analysis",
+        "specification": "SolidWorks Simulation / FEA",
+        "basis": "Analysis support"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Prepare drawings",
+        "items": [
+          "I produced AutoCAD part and assembly drawings and maintained revisions."
+        ],
+        "anchor": "documentation"
+      },
+      {
+        "title": "Support analysis",
+        "items": [
+          "I worked with technical specialists on structural simulation and design improvement."
+        ],
+        "anchor": "correlation"
+      },
+      {
+        "title": "Apply design changes",
+        "items": [
+          "I implemented updates informed by analysis and trial observations."
+        ]
+      }
+    ],
+    "validation": [
+      "Trial observations and structural analysis supported design updates; a quantitative simulation-to-test comparison is not published."
+    ],
+    "result": "My contribution focused on drawings, revision control and analysis support. I do not claim a quantified reduction in performance issues.",
+    "iteration": [
+      "Drawing revisions communicated design changes to the team."
+    ],
+    "takeaway": [
+      "Clear revision control helps connect analysis findings to the physical build."
+    ]
   },
   "bridge-building-competition": {
-    problem: ["Develop a load-bearing bridge model and evaluate its geometry through structural simulation and physical load testing.", "The original span, material, mass, and competition constraints are not yet documented."],
-    requirements: [
-      { check: "Structural objective", specification: "Load-bearing bridge model", basis: "Span, mass, materials, and competition limits not supplied" },
-      { check: "Analysis", specification: "SolidWorks Simulation", basis: "Stress-guided geometry; model assumptions not supplied" },
-      { check: "Physical load", specification: "120 kg reported supported mass", basis: "Result in current portfolio; test record not supplied" },
+    "problem": [
+      "Develop a competition bridge model and evaluate structural behavior through simulation and physical loading."
     ],
-    ownership: ["Team leader of a five-person team from design through validation.", "The public record does not yet separate personal CAD, simulation, fabrication, and test responsibilities from teammates’ work."],
-    decisions: ["Simulation stress results reportedly guided geometry before load testing.", "The load path, member sizing, material selection, and alternatives are not yet explained."],
-    build: ["A physical bridge model developed through repeated build/load-test cycles.", "Member dimensions, material, joint design, and manufacturing details still need documentation."],
-    validation: ["The project reports iterative load tests and a supported mass of 120 kg.", "Fixture supports, load application, deflection, failure criterion, and the relationship to the simulation are not yet published.", "Kilograms here describe mass, not force."],
-    iteration: ["Repeated build and load-test cycles are documented, but the number of revisions, observed failure locations, and specific geometry changes are not."],
-    takeaway: ["The engineering story is strongest when the simulated load path can be compared with a measured deflection or observed failure location.", "The competition result supports the story but cannot replace that comparison."],
-    evidence: ["Bridge overview with support and loading positions", "CAD/FEA with material, restraints, loads, and units", "Load-test record supporting the 120 kg claim", "Before/after member or joint revision and competition record"],
-    resultNote: "*120 kg and +25% are reported in the existing portfolio. The load-test record and competition-average calculation are not supplied. First place and presentation audience are competition context.",
+    "ownership": [
+      "I led a five-person team through design and validation. The team's CAD, fabrication and tests were collaborative deliverables."
+    ],
+    "requirements": [
+      {
+        "check": "Structural objective",
+        "specification": "Load-bearing bridge model",
+        "basis": "Competition scope"
+      },
+      {
+        "check": "Analysis",
+        "specification": "SolidWorks Simulation",
+        "basis": "Stress-guided geometry"
+      },
+      {
+        "check": "Verification",
+        "specification": "Physical load tests",
+        "basis": "Iterative team testing"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Develop and analyze geometry",
+        "items": [
+          "The team used SolidWorks Simulation stress results to inform geometry before load testing."
+        ],
+        "anchor": "analysis"
+      },
+      {
+        "title": "Build and test",
+        "items": [
+          "We repeated physical build and load-test cycles."
+        ],
+        "anchor": "testing"
+      },
+      {
+        "title": "Communicate outcome",
+        "items": [
+          "I led the team through the competition and presentation."
+        ]
+      }
+    ],
+    "validation": [
+      "The team used repeated physical load tests to assess the model."
+    ],
+    "result": "Our five-person team won First Prize among more than 100 teams. A load-test record and competition-average calculation are not published, so I do not present quantified capacity or comparative improvement.",
+    "iteration": [
+      "Build and load-test cycles guided geometry revisions."
+    ],
+    "takeaway": [
+      "Simulation is useful when its assumptions and predictions can be compared with physical behavior."
+    ]
   },
+  "formula-sae-quick-jack": {
+    "problem": [
+      "Improve lifting stability of chassis quick-jack hardware while accounting for vehicle geometry and mechanical interfaces."
+    ],
+    "ownership": [
+      "I redesigned quick-jack components in collaboration with the chassis team. Vehicle and release decisions remain team responsibilities."
+    ],
+    "requirements": [
+      {
+        "check": "Vehicle mass",
+        "specification": "185 kg",
+        "basis": "Design target, not rated or proof-tested load"
+      },
+      {
+        "check": "Mechanical interfaces",
+        "specification": "Chassis / jack compatibility",
+        "basis": "Geometry and fit constraints"
+      },
+      {
+        "check": "Design objective",
+        "specification": "Lifting stability",
+        "basis": "Load-path evaluation"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Evaluate geometry",
+        "items": [
+          "I considered jack and chassis interfaces and geometry constraints."
+        ],
+        "anchor": "design"
+      },
+      {
+        "title": "Redesign components",
+        "items": [
+          "I evaluated mechanical interfaces and load paths with the chassis team."
+        ]
+      }
+    ],
+    "validation": [
+      "For context, 185 kg corresponds to approximately 1.81 kN total static weight at standard gravity; this reference calculation is not the reaction or rated load at any single jack point."
+    ],
+    "result": "Design development. Fabrication status, joint stress checks, review approval and proof-load results are not published.",
+    "iteration": [
+      "The redesign targets lifting stability. Load cases, contact reactions, joint checks and manufacturing tolerances must be evaluated before a capacity claim."
+    ],
+    "takeaway": [
+      "A service tool must be evaluated against actual interface geometry and load paths rather than vehicle mass alone."
+    ]
+  },
+  "kelvin-resistance-method-study": {
+    "problem": [
+      "Compare two four-wire Kelvin resistance measurement methods and investigate fixture variables that can influence readings."
+    ],
+    "ownership": [
+      "I investigated the methods across 20 terminal-crimp samples and 120 readings, applied paired t-tests and proposed an adjustable fixture concept. This public summary excludes proprietary sample details and internal data."
+    ],
+    "requirements": [
+      {
+        "check": "Experimental unit",
+        "specification": "20 terminal-crimp samples",
+        "basis": "Samples, not independent readings"
+      },
+      {
+        "check": "Measurements",
+        "specification": "120 readings",
+        "basis": "Repeated observations"
+      },
+      {
+        "check": "Comparison",
+        "specification": "Two four-wire methods",
+        "basis": "Paired comparison"
+      },
+      {
+        "check": "Fixture variables",
+        "specification": "Force / position / measurement length",
+        "basis": "Controls targeted by concept"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Compare measurement setups",
+        "items": [
+          "I investigated two four-wire Kelvin methods on terminal-crimp samples."
+        ],
+        "anchor": "measurement-method"
+      },
+      {
+        "title": "Analyze paired measurements",
+        "items": [
+          "I applied paired t-tests to compare methods. Repeated readings from the same sample are not independent experimental units."
+        ]
+      },
+      {
+        "title": "Propose fixture concept",
+        "items": [
+          "I proposed adjustable control of clamping force, probe positioning and measurement length."
+        ]
+      }
+    ],
+    "validation": [
+      "A paired mean comparison addresses systematic differences; assessing repeatability also requires within-sample variation."
+    ],
+    "result": "Method study and fixture proposal. I do not publish Bosch internal readings, effect sizes or confidence intervals, and do not claim quantified improvement in accuracy or repeatability.",
+    "iteration": [
+      "The proposed fixture targets setup variables. Implementation and comparative retest are not claimed."
+    ],
+    "takeaway": [
+      "Distinguish differences in means from repeatability across repeated observations."
+    ]
+  },
+  "aluminum-potting-fixture": {
+    "problem": [
+      "Develop an aluminum fixture concept around specimen positioning and operator ergonomics for laboratory potting work."
+    ],
+    "ownership": [
+      "I designed the fixture around Test Engineer requirements and coordinated feasibility and quotations with an external supplier. Proprietary geometry and customer details are excluded."
+    ],
+    "requirements": [
+      {
+        "check": "Payload",
+        "specification": "10 kg",
+        "basis": "Design target"
+      },
+      {
+        "check": "Material",
+        "specification": "Aluminum",
+        "basis": "Fixture concept"
+      },
+      {
+        "check": "Function",
+        "specification": "Specimen positioning / ergonomics",
+        "basis": "Design requirements"
+      },
+      {
+        "check": "Manufacturing",
+        "specification": "Supplier feasibility and quotation",
+        "basis": "Fabrication coordination"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Understand handling requirements",
+        "items": [
+          "I addressed specimen positioning and operator ergonomics based on Test Engineer requirements."
+        ]
+      },
+      {
+        "title": "Develop fixture concept",
+        "items": [
+          "I designed an aluminum fixture concept for the target payload."
+        ],
+        "anchor": "fixture-design"
+      },
+      {
+        "title": "Coordinate fabrication",
+        "items": [
+          "I discussed manufacturing feasibility and quotations with an external supplier."
+        ]
+      }
+    ],
+    "validation": [
+      "For context, a 10 kg mass corresponds to approximately 98.1 N static weight at standard gravity; this is not a proof-load result."
+    ],
+    "result": "Design and supplier-coordination stage. Fabrication, implementation, verified load capacity and ergonomic improvement measurements are not claimed.",
+    "iteration": [
+      "A released design requires applicable structural, manufacturing and usability checks."
+    ],
+    "takeaway": [
+      "A fixture connects operator needs with mechanical constraints and realistic fabrication feasibility."
+    ]
+  }
 };
-
-export function getCaseDetails(project: Project): CaseDetails | undefined {
-  return details[project.slug];
-}
-
-
-// Project-specific work sequence, distilled from the existing project records.
-// Only documented activities are included; these are not claims of additional tests.
-type WorkflowStep = { title: string; items: string[]; anchor?: string };
-const workflow: Record<string, WorkflowStep[]> = {
-  "smart-delivery-box": [
-    { title: "Define parcel fit and mechanical requirements", items: ["Established the enclosure around 30 × 30 × 40 cm parcels, including latch access and sensor integration."] },
-    { title: "Develop the enclosure in CAD", anchor: "design", items: ["Led a four-person team at the RevolutionUC Hackathon to develop a wood and acrylic enclosure.", "Prepared parametric CAD and DXF files with a stated dimensional tolerance of ±0.5 mm."] },
-    { title: "Fabricate and integrate the prototype", items: ["Developed the laser-cut enclosure as a team deliverable with an integrated latch and sensors."] },
-    { title: "Execute mechanical and insertion tests", items: ["Performed 600 latch cycles, a 60 N retention test, a 1 m drop test with a 5 kg payload, and 200 insertion trials."] },
-    { title: "Use test logs to guide design changes", items: ["Used test data to guide mechanical iterations; the reported false-trigger rate was reduced below 2%. The exact revision and raw logs are not available in the public record."] },
-  ],
-  "nvh-test-rig": [
-    { title: "Set up the mount comparison", anchor: "rig-design", items: ["Engineered a DC motor + ERW excitation rig with interchangeable rigid, rubber, and isolator mounts."] },
-    { title: "Integrate synchronized instrumentation", anchor: "data-acquisition", items: ["Integrated ESP32 acquisition with an ADXL345 accelerometer over I2C and a Hall sensor for motor RPM."] },
-    { title: "Compare vibration against operating speed", items: ["Aligned vibration and speed measurements to compare the mounting conditions using consistent inputs and metrics."] },
-    { title: "Analyze amplitude and frequency content", anchor: "signal-analysis", items: ["Used RMS and peak vibration metrics and FFT analysis to compare isolation effectiveness. Numerical improvement and a best-performing mount are not documented."] },
-  ],
-  "hybrid-health-supply-network": [
-    { title: "Translate needs into measurable requirements", items: ["Led a four-person team in defining seven mechanical and usability requirements and building a verification matrix."] },
-    { title: "Evaluate and select concepts", items: ["Used a weighted decision matrix to evaluate concepts before committing to prototype development."] },
-    { title: "Fabricate structural prototypes", anchor: "prototype", items: ["Produced 3D-printed structural prototypes using multiple polymer materials."] },
-    { title: "Evaluate loading and identify failure", items: ["Tested load capacity under upward and downward loading to characterize structural performance and identify failure limits."] },
-    { title: "Redesign the payload-mount geometry", anchor: "redesign", items: ["Following overload failure, redesigned the underside mount from two support legs to four mounting points to distribute loads more evenly. Post-redesign load capacity has not been quantified in the available record."] },
-  ],
-  "f-race": [
-    { title: "Prepare fabrication drawings", anchor: "documentation", items: ["Produced AutoCAD part and assembly drawings and maintained drawing revisions to communicate fabrication intent."] },
-    { title: "Support structural analysis", anchor: "correlation", items: ["Worked with technical experts using SolidWorks Simulation / FEA to support structural design improvements."] },
-    { title: "Apply findings to the design", items: ["Implemented design updates informed by analysis and trial-run observations. The existing record reports a 40% reduction in performance issues; the underlying counts are not available."] },
-    { title: "Communicate the work", items: ["Presented the work to 15 judges and an audience of more than 400 people."] },
-  ],
-  "bridge-building-competition": [
-    { title: "Lead the structural design", items: ["Led a five-person team from design through validation of a load-bearing bridge model."] },
-    { title: "Evaluate geometry with simulation", anchor: "analysis", items: ["The team used SolidWorks Simulation stress results to guide the geometry before physical load testing."] },
-    { title: "Build, load-test, and revise", anchor: "testing", items: ["The team repeated build and load-test cycles. The project record reports a supported mass of 120 kg, 25% above the competition average."] },
-    { title: "Present the engineering outcome", items: ["The team won First Prize among more than 100 teams and presented the project to an audience of more than 800 people."] },
-  ],
-};
-
-export function getProjectWorkflow(project: Project): WorkflowStep[] {
-  return workflow[project.slug] ?? [];
-}
+export function getCaseDetails(project:Project):CaseDetails|undefined {const e=entries[project.slug];return e?{problem:e.problem,requirements:e.requirements,ownership:e.ownership,decisions:[],build:[],validation:e.validation,iteration:e.iteration,takeaway:e.takeaway,evidence:[],resultNote:e.result}:undefined;}
+export function getProjectWorkflow(project:Project):WorkflowStep[]{return entries[project.slug]?.steps??[];}

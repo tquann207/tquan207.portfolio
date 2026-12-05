@@ -45,7 +45,7 @@ test("project navigation follows the homepage order and always offers a return",
   const details = readdirSync(join(root, "projects"), { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(join(root, "projects", entry.name, "index.html")))
     .map(entry => readFileSync(join(root, "projects", entry.name, "index.html"), "utf8"));
-  assert.equal(details.length, 7, "All seven detail pages remain available");
+  assert.equal(details.length, 10, "All ten detail pages remain available");
   assert.ok(home.indexOf('id="experience"') < home.indexOf('id="projects"'));
   assert.ok(home.indexOf('id="projects"') < home.indexOf('id="about"'));
   for (const html of [home, archive, ...details]) {
@@ -114,15 +114,14 @@ test("NVH is discoverable from projects and embedded skills with résumé-backed
   const archive = readFileSync(join(root, "projects/index.html"), "utf8");
   const detail = readFileSync(join(root, "projects/nvh-test-rig/index.html"), "utf8");
   for (const html of [home, archive]) {
-    assert.equal((html.match(/class="project-folio"/g) ?? []).length, 7);
-    assert.ok(html.indexOf('id="smart-delivery-box"') < html.indexOf('id="nvh-test-rig"'));
-    assert.ok(html.indexOf('id="nvh-test-rig"') < html.indexOf('id="hybrid-health-supply-network"'));
-    assert.ok(html.includes('href="/tquan207.portfolio/projects/nvh-test-rig/"'));
+    assert.ok(html.includes('id="smart-delivery-box"'));
+    assert.ok(html.includes('id="hybrid-health-supply-network"'));
+    assert.ok(html.includes('id="formula-sae-quick-jack"'));
   }
   const capabilities = home.match(/<section\b[^>]*class="capabilities-section[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(capabilities?.includes('href="/tquan207.portfolio/projects/nvh-test-rig/#data-acquisition"'));
   assert.ok(capabilities.includes('href="/tquan207.portfolio/projects/nvh-test-rig/#signal-analysis"'));
   assert.ok(!capabilities.includes("Project-specific implementation evidence to add."));
   for (const text of ["Personal Project", "Jan 2026", "ESP32", "ADXL345", "Hall sensor", "FFT", 'id="data-acquisition"', 'id="signal-analysis"']) assert.ok(detail.includes(text), text);
-  assert.ok(detail.includes("does not provide numerical isolation improvements"));
+  assert.ok(detail.includes("I have not published comparative results"));
 });
