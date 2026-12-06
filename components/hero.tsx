@@ -2,7 +2,6 @@ import { HeroPortrait } from "./hero-portrait";
 import { ActionIcon } from "./action-icon";
 import { profile } from "@/content/site";
 import { withBasePath } from "@/content/site-config";
-import { TechnicalLabel } from "./technical-label";
 
 export function Hero() {
   return (
@@ -18,8 +17,10 @@ export function Hero() {
       </div>
       <div className="hero site-shell hero--portrait-led">
       <div className="hero-copy">
-        <TechnicalLabel>ENGINEERING PORTFOLIO</TechnicalLabel>
-        <div className="dark-hero-status"><i aria-hidden="true" /> OPEN TO SUMMER 2027 CO-OP</div>
+        <div className="hero-intro-meta">
+          <span className="hero-portfolio-label">ENGINEERING PORTFOLIO</span>
+          <span className="hero-availability"><i aria-hidden="true" /><span>Available for Summer 2027 co-op</span></span>
+        </div>
         <h1 id="hero-title" className="hero-title" aria-label="Quan Tran — Mechanical Engineering">
           <span className="hero-name">Hello, I’m</span>
           <span className="hero-title__accent">Quan Tran.</span>
@@ -28,7 +29,7 @@ export function Hero() {
         <div className="hero-identity">
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/uc-logo.webp")} width="104" height="48" alt="" />
-            <div><strong>{profile.university}</strong><span>B.S. Mechanical Engineering · Expected {profile.graduation} · GPA {profile.gpa}</span></div>
+            <div><strong>{profile.university}</strong><span>B.S. Mechanical Engineering · Graduation: {profile.graduation} · GPA {profile.gpa}</span></div>
           </div>
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/bosch-logo.webp")} width="104" height="32" alt="" />

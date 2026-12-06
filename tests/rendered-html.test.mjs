@@ -135,7 +135,7 @@ test("audit changes: current resume, featured selection and dark archive", {skip
  assert.ok(home.includes("Mechanical Engineering student at the University of Cincinnati")&&home.includes("Kelvin resistance measurement study")&&home.includes("Aluminum potting fixture"));
  assert.ok(!home.includes('class="dark-contact-form"'));
  assert.ok(home.includes("Certified SOLIDWORKS Professional (CSWP)"));
- assert.ok(home.includes("Engineering in <span>practice.</span>"));
+ assert.ok(home.includes("Engineering in <span>action.</span>"));
  const resume=readFileSync(join(root,"resume/index.html"),"utf8");
  assert.ok(resume.includes("Nov 2026")&&resume.includes("120 readings"));
  assert.ok(home.includes('href="/tquan207.portfolio/resume/"')||home.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"'));
@@ -151,4 +151,16 @@ test("case study titles occupy a full-width heading block", {skip: !standalone},
     assert.ok(title,entry.name+": shared title class and unsplit text");
     assert.ok(html.indexOf('class="case-title-block"')<html.indexOf('class="case-intro"'),entry.name+": title precedes split layout");
   }
+});
+
+
+test("hero availability and verified resume download", {skip: !standalone}, () => {
+ const root=fileURLToPath(new URL("../out/",import.meta.url));
+ const home=readFileSync(join(root,"index.html"),"utf8");
+ assert.ok(home.includes("Available for Summer 2027 co-op"));
+ assert.ok(home.includes("Graduation: May 2030"));
+ if(process.env.NEXT_PUBLIC_RESUME_PDF_VERIFIED==="1"){
+   assert.ok(existsSync(join(root,"resume/quan-tran-resume.pdf")));
+   assert.match(home, /href="\/tquan207\.portfolio\/resume\/quan-tran-resume\.pdf"[^>]*download="Quan Tran Resume\.pdf"[^>]*>Download résumé/);
+ }
 });

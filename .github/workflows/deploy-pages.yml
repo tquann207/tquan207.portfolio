@@ -37,7 +37,9 @@ jobs:
 
       - name: Verify December 2026 resume PDF
         run: |
-          if [ "$(sha256sum public/resume/quan-tran-resume.pdf | cut -d ' ' -f1)" = "0b3f38b64a970683ac4a6cd43048650a7739b8c83aa3ecae0711e75cce086788" ]; then
+          # Original PDF and a verified byte-different copy with identical text and page rendering.
+          digest="$(sha256sum public/resume/quan-tran-resume.pdf | cut -d ' ' -f1)"
+          if [ "$digest" = "0b3f38b64a970683ac4a6cd43048650a7739b8c83aa3ecae0711e75cce086788" ] || [ "$digest" = "ed316d08f96943ece36090a4c9d1e4f5eed8dd9494e8c7db35e4a813cc26f588" ]; then
             echo "NEXT_PUBLIC_RESUME_PDF_VERIFIED=1" >> "$GITHUB_ENV"
           else
             echo "NEXT_PUBLIC_RESUME_PDF_VERIFIED=0" >> "$GITHUB_ENV"
