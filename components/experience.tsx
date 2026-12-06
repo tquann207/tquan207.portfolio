@@ -4,7 +4,7 @@ import { withBasePath } from "@/content/site-config";
 import { TechnicalLabel } from "./technical-label";
 import { ActionIcon } from "./action-icon";
 export function Experience(){return <section id="experience" className="experience-section section-space" aria-labelledby="experience-title"><div className="site-shell">
-<header className="dark-section-header"><div><TechnicalLabel>ENGINEERING EXPERIENCE</TechnicalLabel><h2 id="experience-title">Design informed by <span>testing.</span></h2></div><p>Automotive validation and mechanical design work in a university Formula SAE electric team.</p></header>
+<header className="dark-section-header"><div><TechnicalLabel>ENGINEERING EXPERIENCE</TechnicalLabel><h2 id="experience-title">Engineering in <span>practice.</span></h2></div><p>Automotive validation and mechanical design work in a university Formula SAE electric team.</p></header>
 <div className="audit-experience-stack">
 <article className="audit-experience"><header><img src={withBasePath("/brands/bosch-logo.webp")} alt="Bosch" width="260" height="76" loading="lazy"/><div><h3>Testing &amp; Validation Engineer Intern</h3><p>Bosch Automotive R&amp;D Center Vietnam · Components &amp; Connector Engineering</p><p>{profile.boschTimeline} · Ho Chi Minh City, Vietnam</p></div></header>
 <div className="audit-experience-metrics">{boschMetrics.map(metric=><div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>

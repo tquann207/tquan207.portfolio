@@ -24,7 +24,7 @@ export function Hero() {
           <span className="hero-name">Hello, I’m</span>
           <span className="hero-title__accent">Quan Tran.</span>
         </h1>
-        <p className="hero-focus">Sophomore Mechanical Engineering student at the University of Cincinnati. I combine automotive connector validation at Bosch with Formula SAE mechanical design, turning test observations into practical design decisions.</p>
+        <p className="hero-focus">Mechanical Engineering student at the University of Cincinnati with hands-on experience in mechanical design, testing and validation. Certified SOLIDWORKS Professional (CSWP) with interests in product development, manufacturing and R&amp;D.</p>
         <div className="hero-identity">
           <div className="hero-affiliation">
             <img src={withBasePath("/brands/uc-logo.webp")} width="104" height="48" alt="" />

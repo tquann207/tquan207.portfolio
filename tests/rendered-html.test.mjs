@@ -132,8 +132,10 @@ test("audit changes: current resume, featured selection and dark archive", {skip
  const home=readFileSync(join(root,"index.html"),"utf8"), archive=readFileSync(join(root,"projects/index.html"),"utf8");
  assert.equal((home.match(/class="engineering-project-card"/g)??[]).length,3);
  assert.ok(archive.includes("archive-dark")&&archive.includes("Early STEM competitions")&&archive.includes('id="nvh-test-rig"'));
- assert.ok(home.includes("Sophomore Mechanical Engineering student")&&home.includes("Kelvin resistance measurement study")&&home.includes("Aluminum potting fixture"));
+ assert.ok(home.includes("Mechanical Engineering student at the University of Cincinnati")&&home.includes("Kelvin resistance measurement study")&&home.includes("Aluminum potting fixture"));
  assert.ok(!home.includes('class="dark-contact-form"'));
+ assert.ok(home.includes("Certified SOLIDWORKS Professional (CSWP)"));
+ assert.ok(home.includes("Engineering in <span>practice.</span>"));
  const resume=readFileSync(join(root,"resume/index.html"),"utf8");
  assert.ok(resume.includes("Nov 2026")&&resume.includes("120 readings"));
  assert.ok(home.includes('href="/tquan207.portfolio/resume/"')||home.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"'));
