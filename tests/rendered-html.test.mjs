@@ -157,10 +157,14 @@ test("case study titles occupy a full-width heading block", {skip: !standalone},
 test("hero availability and verified resume download", {skip: !standalone}, () => {
  const root=fileURLToPath(new URL("../out/",import.meta.url));
  const home=readFileSync(join(root,"index.html"),"utf8");
- assert.ok(home.includes("Available for Summer 2027 co-op"));
- assert.ok(home.includes("Graduation: May 2030"));
+ // React inserts comment boundaries between adjacent server-rendered text nodes.
+ const visibleHtml=home.replace(/<!--[\s\S]*?-->/g,"");
+ assert.ok(visibleHtml.includes("Available for Summer 2027 co-op"));
+ assert.ok(visibleHtml.includes("Graduation: May 2030"));
+ assert.match(visibleHtml, /<figcaption class="hero-design-signature">[\s\S]*?<strong><span>DESIGN &amp;<\/span><span>INNOVATION\.<\/span><\/strong><\/figcaption>/);
  if(process.env.NEXT_PUBLIC_RESUME_PDF_VERIFIED==="1"){
    assert.ok(existsSync(join(root,"resume/quan-tran-resume.pdf")));
-   assert.match(home, /href="\/tquan207\.portfolio\/resume\/quan-tran-resume\.pdf"[^>]*download="Quan Tran Resume\.pdf"[^>]*>Download résumé/);
+   const links=[...visibleHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+   assert.ok(links.some(([,attrs,label])=>attrs.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"')&&attrs.includes('download="Quan Tran Resume.pdf"')&&label.startsWith("Download résumé")), "Verified PDF has a real download link");
  }
 });
