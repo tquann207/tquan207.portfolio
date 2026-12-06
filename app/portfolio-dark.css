@@ -219,11 +219,33 @@
 .portfolio-dark .hero--portrait-led .hero-design-signature strong span:last-child {font-size:clamp(2.7rem,6vw,6rem);line-height:1.03;}
 .hero-design-signature::after {content:"";display:block;margin:10px 0 0 auto;width:52%;height:3px;background:var(--accent);transform-origin:right;animation:hero-signature-line .65s .5s cubic-bezier(.2,.8,.2,1) both;}
 @keyframes hero-signature-line {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-scroll-cue {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:7px;color:var(--muted);font:.61rem/1.4 var(--mono);letter-spacing:.08em;text-align:center;min-height:44px;}
-.hero-scroll-cue:hover,.hero-scroll-cue:focus-visible {color:var(--accent);}
-.hero-scroll-mouse {width:17px;height:27px;border:1px solid currentColor;border-radius:12px;position:relative;}
-.hero-scroll-mouse::after {content:"";position:absolute;width:2px;height:6px;left:7px;top:5px;border-radius:2px;background:currentColor;transition:transform .25s ease;}
-.hero-scroll-cue:hover .hero-scroll-mouse::after,.hero-scroll-cue:focus-visible .hero-scroll-mouse::after {transform:translateY(7px);}
+/* Hero continuation: a compact, readable link with an animated directional cue. */
+.hero-scroll-cue {
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:44px;padding:5px 6px 5px 15px;
+  border:1px solid var(--border);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  color:var(--muted);text-decoration:none;
+  transition:background .22s,border-color .22s,color .22s;
+  z-index:2;
+}
+.hero-scroll-label {
+  font-family:var(--type-family,Arial,sans-serif);font-size:var(--type-label,.875rem);
+  font-weight:500;line-height:1.4;letter-spacing:.01em;white-space:nowrap;
+}
+.hero-scroll-arrow {
+  width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));border-radius:50%;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--background));
+  transition:background .22s,color .22s;
+}
+.hero-scroll-arrow svg {animation:hero-scroll-nudge 2.4s ease-in-out 2;}
+@keyframes hero-scroll-nudge {0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.hero-scroll-cue:hover,.hero-scroll-cue:focus-visible {color:var(--text);border-color:var(--accent);background:var(--surface);}
+.hero-scroll-cue:hover .hero-scroll-arrow,.hero-scroll-cue:focus-visible .hero-scroll-arrow {background:var(--accent);color:var(--background);}
+.hero-scroll-cue:focus-visible {outline:2px solid var(--accent);outline-offset:4px;}
+@media(prefers-reduced-motion:reduce) {.hero-scroll-arrow svg {animation:none;}}
 @media(max-width:1000px) {
  .portfolio-dark .hero--portrait-led {grid-template-columns:minmax(0,1fr) minmax(0,.83fr);gap:24px;min-height:auto;}
  .portfolio-dark .hero--portrait-led .hero-design-signature strong span {font-size:clamp(1.6rem,4vw,3rem);}

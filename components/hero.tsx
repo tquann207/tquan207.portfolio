@@ -56,7 +56,12 @@ export function Hero() {
         </div>
         <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>DESIGN &amp;</span><span>INNOVATION.</span></strong></figcaption>
       </figure>
-      <a className="hero-scroll-cue" href="#experience" aria-label="Scroll to engineering experience"><span className="hero-scroll-mouse" aria-hidden="true"/><span>SCROLL TO EXPLORE</span></a>
+      <a className="hero-scroll-cue" href="#experience" aria-label="Explore engineering experience">
+        <span className="hero-scroll-label">Scroll to explore</span>
+        <span className="hero-scroll-arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+        </span>
+      </a>
       </div>
     </section>
   );
