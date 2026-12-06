@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -64,6 +65,28 @@ jobs:
         with:
           path: ./out
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # The artifact REST index may lag behind the completed upload.
+      - name: Wait for Pages artifact visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 12); do
+            count="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" --jq '.artifacts | map(select(.expired == false)) | length')" || count=0
+            if [ "$count" = "1" ]; then
+              echo "Pages artifact is visible: $ARTIFACT_NAME"
+              exit 0
+            fi
+            if [ "$count" -gt 1 ] 2>/dev/null; then
+              echo "::error::More than one active artifact has the deployment name."
+              exit 1
+            fi
+            echo "Artifact not visible yet (attempt $attempt/12)."
+            sleep 5
+          done
+          echo "::error::Pages artifact is still not visible after polling."
+          exit 1
 
       - name: Deploy GitHub Pages
         id: deployment
