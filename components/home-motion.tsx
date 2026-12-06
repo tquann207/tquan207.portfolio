@@ -12,8 +12,10 @@ export function PortfolioMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const page = document.querySelector<HTMLElement>(".portfolio-dark");
-    if (!page) return;
+    const rootElement = document.querySelector<HTMLElement>(".portfolio-dark");
+    if (!rootElement) return;
+    // Capture a non-null element for the asynchronous GSAP callbacks.
+    const page: HTMLElement = rootElement;
     let disposed = false;
     let frame = 0;
     let revert = () => {};
