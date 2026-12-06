@@ -53,7 +53,7 @@ export function Hero() {
         <div className="portrait-panel hero-original-cutout">
           {profile.profileImage ? <HeroPortrait src={profile.profileImage} /> : null}
         </div>
-        <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>DESIGN INFORMED</span><span>BY TESTING.</span></strong></figcaption>
+        <figcaption className="hero-design-signature"><span>DESIGN / BUILD / TEST</span><strong><span>MECHANICAL</span><span>DESIGN.</span></strong></figcaption>
       </figure>
       <a className="hero-scroll-cue" href="#experience" aria-label="Scroll to engineering experience"><span className="hero-scroll-mouse" aria-hidden="true"/><span>SCROLL TO EXPLORE</span></a>
       </div>
