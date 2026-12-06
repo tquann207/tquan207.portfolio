@@ -22,8 +22,9 @@ export function SmoothScroll() {
         autoRaf: true,
         smoothWheel: true,
         syncTouch: false,
-        lerp: 0.085,
-        wheelMultiplier: 1,
+        // Slower convergence gives wheel scrolling a more noticeable glide.
+        lerp: 0.05,
+        wheelMultiplier: 1.12,
         infinite: false,
         allowNestedScroll: true,
         stopInertiaOnNavigate: true,
@@ -50,7 +51,7 @@ export function SmoothScroll() {
       if (!target) return;
       event.preventDefault();
       if (url.hash !== current.hash) window.history.pushState(null, "", url.hash);
-      lenis.scrollTo(id === "top" ? 0 : target, { lerp: 0.105 });
+      lenis.scrollTo(id === "top" ? 0 : target, { lerp: 0.085 });
     }
 
     function stopInertia() {
