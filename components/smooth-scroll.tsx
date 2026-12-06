@@ -32,6 +32,7 @@ export function SmoothScroll() {
         prevent: (node) => node instanceof HTMLElement &&
           node.matches("input, textarea, select, [contenteditable='true'], [data-lenis-prevent]"),
       });
+      lenis.on("scroll", () => window.dispatchEvent(new Event("portfolio:lenis-scroll")));
     }
 
     function onAnchorClick(event: MouseEvent) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withBasePath } from "@/content/site-config";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { PortfolioMotion } from "@/components/home-motion";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./portfolio-dark.css";
@@ -44,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body id="top" className="antialiased"><a className="skip-link" href="#main-content">Skip to main content</a><noscript><style>{"@media(max-width:760px){.menu-button{display:none}.navbar{position:static;height:auto}.navbar-inner{flex-wrap:wrap;padding-block:12px}.nav-links{display:flex;flex-wrap:wrap;gap:8px 20px}}"}</style></noscript><SmoothScroll />{children}</body>
+      <body id="top" className="antialiased"><a className="skip-link" href="#main-content">Skip to main content</a><noscript><style>{"@media(max-width:760px){.menu-button{display:none}.navbar{position:static;height:auto}.navbar-inner{flex-wrap:wrap;padding-block:12px}.nav-links{display:flex;flex-wrap:wrap;gap:8px 20px}}"}</style></noscript><SmoothScroll /><PortfolioMotion />{children}</body>
     </html>
   );
 }

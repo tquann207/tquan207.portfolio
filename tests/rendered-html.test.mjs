@@ -178,3 +178,14 @@ test("smooth scroll is progressive enhancement and retains native links", {skip:
   assert.ok(home.includes('id="experience"'));
   assert.ok(home.includes('href="#top"'));
 });
+
+
+test("GSAP motion preserves content without client JavaScript", {skip: !standalone}, () => {
+  const root=fileURLToPath(new URL("../out/",import.meta.url));
+  const home=readFileSync(join(root,"index.html"),"utf8");
+  const study=readFileSync(join(root,"projects/kelvin-resistance-method-study/index.html"),"utf8");
+  assert.ok(home.includes('class="hero-title"') && home.includes('class="audit-experience"'));
+  assert.ok(home.includes('class="engineering-card-grid"'));
+  assert.ok(study.includes('class="case-page-title"') && study.includes('class="case-chapter-heading"'));
+  assert.ok(!home.includes('data-motion-hidden="true"'));
+});
