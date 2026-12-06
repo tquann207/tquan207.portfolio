@@ -458,3 +458,6 @@ main:focus { outline: 0; }
   .case-layout { display: block; }
   .case-section, .project-feature, .project-folio { break-inside: avoid; }
 }
+
+/* Lenis drives native document scroll when enabled; never apply CSS smoothing twice. */
+html.lenis {scroll-behavior:auto!important;}

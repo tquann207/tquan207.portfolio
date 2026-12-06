@@ -168,3 +168,13 @@ test("hero availability and verified resume download", {skip: !standalone}, () =
    assert.ok(links.some(([,attrs,label])=>attrs.includes('href="/tquan207.portfolio/resume/quan-tran-resume.pdf"')&&attrs.includes('download="Quan Tran Resume.pdf"')&&label.startsWith("Download résumé")), "Verified PDF has a real download link");
  }
 });
+
+
+test("smooth scroll is progressive enhancement and retains native links", {skip: !standalone}, () => {
+  const root=fileURLToPath(new URL("../out/",import.meta.url));
+  const home=readFileSync(join(root,"index.html"),"utf8");
+  assert.match(home, /<a class="hero-scroll-cue" href="#experience"/);
+  assert.match(home, /<a class="skip-link" href="#main-content"/);
+  assert.ok(home.includes('id="experience"'));
+  assert.ok(home.includes('href="#top"'));
+});
