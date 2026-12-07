@@ -189,3 +189,21 @@ test("GSAP motion preserves content without client JavaScript", {skip: !standalo
   assert.ok(study.includes('class="case-page-title"') && study.includes('class="case-chapter-heading"'));
   assert.ok(!home.includes('data-motion-hidden="true"'));
 });
+
+
+test("Bearcat uses a three-workstream layout with the linked case study first", {skip: !standalone}, () => {
+  const root=fileURLToPath(new URL("../out/",import.meta.url));
+  const home=readFileSync(join(root,"index.html"),"utf8");
+  const html=home.replace(/<!--[\s\S]*?-->/g,"");
+  const start=html.indexOf('class="audit-experience-workstreams bearcat-work-grid"');
+  assert.ok(start>=0);
+  const end=html.indexOf("</article>",start);
+  assert.ok(end>start);
+  const block=html.slice(start,end);
+  assert.equal((block.match(/class="bearcat-featured-work"/g)??[]).length,1);
+  assert.equal((block.match(/class="bearcat-supporting-work"/g)??[]).length,2);
+  assert.ok(block.indexOf("Quick-jack redesign")<block.indexOf("Motor test bench"));
+  assert.ok(block.includes("LiDAR sensor evaluation"));
+  assert.ok(block.includes('href="/tquan207.portfolio/projects/formula-sae-quick-jack/"'));
+  assert.ok(!block.includes("Brake-line integration"));
+});
