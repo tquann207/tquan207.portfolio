@@ -593,10 +593,6 @@ export const bearcatHighlights = [
     title: "LiDAR sensor evaluation",
     detail: "Evaluated Ouster OS1 and OS1 Max LiDAR sensors for Formula SAE driverless development. Modeled geometric field-of-view coverage at a 1.1 m mounting height to assess cone visibility, sensor placement, and vehicle integration constraints.",
   },
-  {
-    title: "Brake-line integration",
-    detail: "Supported brake-line layout development by coordinating routing and component placement with drivetrain members to address packaging and vehicle-integration constraints.",
-  },
 ];
 
 // Project numbers follow display order; slugs preserve existing links.
